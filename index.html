@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es" data-theme="neon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luis Villegas — Dirección creativa, diseño y fotografía</title>
+  <meta name="description" content="Portafolio de Luis Villegas, director creativo, diseñador gráfico y fotógrafo profesional titulado en Cochabamba, Bolivia.">
+  <meta name="theme-color" content="#09090f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Luis Villegas — Dirección creativa, diseño y fotografía">
+  <meta property="og:description" content="Diseño gráfico, diseño web, fotografías y videos.">
+  <meta property="og:image" content="assets/portrait.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c15'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-size='30' font-weight='bold' fill='%2331e5ec'%3ELV%3C/text%3E%3C/svg%3E">
+  <script>
+    try {
+      const theme = localStorage.getItem('luis-theme')
+      if (['neon', 'papel', 'frio', 'ambar', 'noche'].includes(theme)) {
+        document.documentElement.dataset.theme = theme
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="works.css">
+  <script src="app.js" defer></script>
+  <script src="works.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="header-inner shell">
+      <a class="wordmark" href="#inicio" aria-label="Luis Villegas, inicio">
+        <span class="wordmark-symbol" aria-hidden="true">LV</span>
+        <span>Luis Villegas</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#proyectos">Trabajos</a>
+        <a href="#perfil">Sobre mí</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <details class="theme-menu">
+          <summary aria-label="Apariencia"><span class="theme-icon" aria-hidden="true">◐</span><span>Apariencia</span></summary>
+          <div class="theme-panel" aria-label="Tema visual">
+            <button type="button" data-set-theme="neon"><span class="theme-dot dot-neon" aria-hidden="true"></span>Neón</button>
+            <button type="button" data-set-theme="papel"><span class="theme-dot dot-papel" aria-hidden="true"></span>Papel</button>
+            <button type="button" data-set-theme="frio"><span class="theme-dot dot-frio" aria-hidden="true"></span>Frío</button>
+            <button type="button" data-set-theme="ambar"><span class="theme-dot dot-ambar" aria-hidden="true"></span>Ámbar</button>
+            <button type="button" data-set-theme="noche"><span class="theme-dot dot-noche" aria-hidden="true"></span>Noche</button>
+          </div>
+        </details>
+        <a class="button button-small button-line header-cv" href="cv/">CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero shell" id="inicio" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-light" aria-hidden="true"></span> Cochabamba, Bolivia</p>
+        <h1 id="hero-heading">Diseño gráfico,<br><em>mirada fotográfica.</em></h1>
+        <p class="hero-description">Soy Luis Villegas, licenciado en Diseño Gráfico y Producción Crossmedia, director creativo y fotógrafo profesional titulado. En la docencia, trabajo con proyectos prácticos y exploro el uso de la IA en el aula.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#proyectos">Explorar trabajos <span aria-hidden="true">↘</span></a>
+          <a class="button button-line" href="cv/">Ver currículum <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <figure class="portrait-stage">
+        <div class="portrait-frame">
+          <div class="portrait-orbit" aria-hidden="true"></div>
+          <img src="assets/portrait.webp" alt="Retrato de Luis Villegas con iluminación de estudio en cian y magenta" width="1254" height="1254" fetchpriority="high">
+        </div>
+        <figcaption><span class="portrait-rule" aria-hidden="true"></span><strong>Luis Villegas</strong><span>Dirección creativa · Fotografía</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="work-section" id="proyectos" aria-labelledby="work-title">
+      <div class="work-shell">
+        <header class="work-header reveal">
+          <div>
+            <p class="work-kicker">Portafolio creativo</p>
+            <h2 id="work-title">Trabajos</h2>
+          </div>
+          <p class="work-intro">Cuatro proyectos ficticios de diseño, fotografía y video.</p>
+        </header>
+
+        <div class="work-filters reveal" role="group" aria-label="Filtrar trabajos por categoría" hidden>
+          <button type="button" data-work-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" data-work-filter="grafico" aria-pressed="false">Diseño gráfico</button>
+          <button type="button" data-work-filter="web" aria-pressed="false">Diseño web</button>
+          <button type="button" data-work-filter="foto" aria-pressed="false">Fotografías</button>
+          <button type="button" data-work-filter="video" aria-pressed="false">Videos</button>
+        </div>
+        <p class="work-sr" data-work-status role="status" aria-live="polite"></p>
+
+        <div class="work-grid">
+          <article class="work-entry reveal" data-work-category="grafico">
+            <button type="button" class="work-card" aria-haspopup="dialog">
+              <span class="work-cover work-cover--graphic" aria-hidden="true">
+                <span class="work-poster">
+                  <span class="work-poster-meta">ENCUENTRO<br>DE DISEÑO</span>
+                  <span class="work-poster-rings"></span>
+                  <span class="work-poster-title">TRA<br>MA<span>.</span></span>
+                  <span class="work-poster-foot">FORMA · RITMO · COMUNIDAD</span>
+                </span>
+              </span>
+              <span class="work-card-info">
+                <span>
+                  <span class="work-category">Diseño gráfico</span>
+                  <strong class="work-name">Trama</strong>
+                </span>
+                <span class="work-arrow" aria-hidden="true">↗</span>
+              </span>
+            </button>
+            <template class="work-detail">
+              <p>Identidad para un encuentro imaginario de diseño. Los círculos se superponen y cambian de escala para componer un mismo sistema visual en afiches, acreditaciones y piezas digitales.</p>
+              <ul class="work-tags" aria-label="Piezas del proyecto">
+                <li>Identidad visual</li><li>Dirección de arte</li><li>Cartel editorial</li>
+              </ul>
+            </template>
+          </article>
+
+          <article class="work-entry reveal" data-work-category="web">
+            <button type="button" class="work-card" aria-haspopup="dialog">
+              <span class="work-cover work-cover--web" aria-hidden="true">
+                <span class="work-mockup">
+                  <span class="work-mockup-bar">atlas<span>Inicio &nbsp; Oficios &nbsp; Mapa</span></span>
+                  <span class="work-mockup-body">
+                    <span class="work-mockup-copy"><small>ARCHIVO DE OFICIOS</small><b>Hecho<br>a mano.</b><span>Explorar el mapa &nbsp; ↗</span></span>
+                    <span class="work-mockup-map"><i></i><i></i><i></i></span>
+                  </span>
+                </span>
+              </span>
+              <span class="work-card-info">
+                <span>
+                  <span class="work-category">Diseño web</span>
+                  <strong class="work-name">Atlas de oficios</strong>
+                </span>
+                <span class="work-arrow" aria-hidden="true">↗</span>
+              </span>
+            </button>
+            <template class="work-detail">
+              <p>Concepto web para descubrir talleres artesanales por oficio y ubicación. Un mapa enlaza con fichas de cada taller, donde caben tanto información práctica como las historias de quienes trabajan allí.</p>
+              <ul class="work-tags" aria-label="Piezas del proyecto">
+                <li>Diseño de interfaz</li><li>Arquitectura de información</li><li>Prototipo web</li>
+              </ul>
+            </template>
+          </article>
+
+          <article class="work-entry reveal" data-work-category="foto">
+            <button type="button" class="work-card" aria-haspopup="dialog">
+              <span class="work-cover work-cover--photo">
+                <img src="assets/work/fotografia.webp" alt="" loading="lazy" decoding="async" width="1200" height="800">
+              </span>
+              <span class="work-card-info">
+                <span>
+                  <span class="work-category">Fotografías</span>
+                  <strong class="work-name">Geometría de la calma</strong>
+                </span>
+                <span class="work-arrow" aria-hidden="true">↗</span>
+              </span>
+            </button>
+            <template class="work-detail">
+              <p>Concepto de fotografía editorial centrado en la luz, la composición y el espacio negativo. La imagen de muestra se generó con IA para explorar ese tratamiento visual.</p>
+              <ul class="work-tags" aria-label="Piezas del proyecto">
+                <li>Fotografía editorial conceptual</li><li>Dirección de arte</li><li>Imagen generada con IA</li>
+              </ul>
+            </template>
+          </article>
+
+          <article class="work-entry reveal" data-work-category="video">
+            <button type="button" class="work-card" aria-haspopup="dialog">
+              <span class="work-cover work-cover--video" aria-hidden="true">
+                <span class="work-motion-grid"></span>
+                <span class="work-motion-orbit"></span>
+                <span class="work-motion-type">Pulso<br><i>de luz</i></span>
+                <span class="work-motion-play"><span></span></span>
+              </span>
+              <span class="work-card-info">
+                <span>
+                  <span class="work-category">Videos</span>
+                  <strong class="work-name">Pulso de luz</strong>
+                </span>
+                <span class="work-arrow" aria-hidden="true">↗</span>
+              </span>
+            </button>
+            <template class="work-detail">
+              <p>Pieza de motion graphics para una muestra audiovisual imaginaria. Una línea de luz se multiplica hasta formar una órbita, mientras la tipografía entra y sale al ritmo de la composición.</p>
+              <ul class="work-tags" aria-label="Piezas del proyecto">
+                <li>Motion graphics</li><li>Tipografía cinética</li><li>Animación original</li>
+              </ul>
+            </template>
+          </article>
+        </div>
+      </div>
+
+      <dialog class="work-dialog" aria-labelledby="work-dialog-title">
+        <div class="work-dialog-inner">
+          <header class="work-dialog-header">
+            <div>
+              <p class="work-fiction">Proyecto ficticio</p>
+              <h3 id="work-dialog-title"></h3>
+              <p class="work-dialog-category"></p>
+            </div>
+            <form method="dialog">
+              <button type="submit" class="work-close" aria-label="Cerrar proyecto" autofocus>×</button>
+            </form>
+          </header>
+          <div class="work-dialog-media"></div>
+          <div class="work-dialog-copy"></div>
+        </div>
+      </dialog>
+
+      <template id="work-motion-player">
+        <div class="work-player">
+          <canvas class="work-player-canvas" width="960" height="540" role="img" aria-label="Animación de líneas luminosas y tipografía cinética">Animación abstracta titulada Pulso de luz.</canvas>
+          <div class="work-player-controls">
+            <button class="work-player-toggle" type="button">Reproducir</button>
+            <input class="work-player-progress" type="range" min="0" max="9" step="0.1" value="0" aria-label="Posición de reproducción" aria-valuetext="0 segundos de 9">
+            <span class="work-player-time" aria-hidden="true">0:00 / 0:09</span>
+          </div>
+        </div>
+      </template>
+    </section>
+
+    <section id="perfil" class="section shell profile-section reveal" aria-labelledby="profile-heading">
+      <div>
+        <p class="eyebrow">Sobre mí</p>
+        <h2 id="profile-heading">Comunicación visual en <em>distintos formatos.</em></h2>
+      </div>
+      <div class="profile-body">
+        <p>Me formé en la Universidad Privada Franz Tamayo (UNIFRANZ) y soy egresado de Ingeniería de Sistemas por UDABOL. Mi experiencia en agencias y estudios creativos reúne diseño digital, comunicación visual y dirección creativa.</p>
+        <p>En la docencia, me interesa el aprendizaje basado en proyectos reales y el trabajo en equipo. Uso herramientas de inteligencia artificial para explorar formas de creación visual y apoyar la enseñanza.</p>
+        <a class="text-link" href="cv/#formacion">Ver formación y habilidades <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section id="trayectoria" class="section shell experience-section reveal" aria-labelledby="career-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Experiencia profesional</p>
+        <h2 id="career-heading">Trayectoria</h2>
+      </div>
+      <div class="history">
+        <details class="history-item" open>
+          <summary><span class="history-date">2025 – Actualidad</span><span class="history-role"><strong>Director creativo</strong><span>Fractal Audiovisual</span></span></summary>
+          <p>Dirijo la visión creativa, desarrollo conceptos visuales estratégicos y lidero la creación de experiencias digitales.</p>
+        </details>
+        <details class="history-item">
+          <summary><span class="history-date">2025 – 2026</span><span class="history-role"><strong>Docente</strong><span>JAC Bolivia 2000</span></span></summary>
+          <p>Impartí clases, preparé contenidos académicos y acompañé el desarrollo de habilidades teóricas y prácticas de los estudiantes.</p>
+        </details>
+        <details class="history-item">
+          <summary><span class="history-date">2023 – 2024</span><span class="history-role"><strong>Creativo y diseñador gráfico</strong><span>Photograma Agencia</span></span></summary>
+          <p>Desarrollé conceptos e identidades de marca, piezas para redes sociales y web, catálogos y presentaciones.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact-section shell reveal" id="contacto" aria-labelledby="contact-heading">
+      <div class="contact-card">
+        <div>
+          <p class="eyebrow">Contacto</p>
+          <h2 id="contact-heading">Hablemos de <em>tu proyecto.</em></h2>
+          <p>Cochabamba, Bolivia</p>
+        </div>
+        <a class="button button-primary" href="mailto:villegascoca.luis@gmail.com">Escríbeme <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <span>Luis Villegas · Cochabamba, Bolivia</span>
+    <a class="text-link" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
