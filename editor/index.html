@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor del portafolio · Luis Villegas</title>
+  <link rel="stylesheet" href="editor.css">
+  <script src="profile.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#inicio" class="brand"><span aria-hidden="true">LV</span> Editor del portafolio</a>
+      <div class="topbar-actions">
+        <a class="button secondary" href="http://127.0.0.1:8001/" target="_blank" rel="noopener">Ver portafolio <span aria-hidden="true">↗</span></a>
+        <button class="button secondary" type="button" id="logout">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Gestionar contenido</h1>
+        <p>Edita tus trabajos, los PDF descargables y el CV web.</p>
+      </div>
+      <nav aria-label="Secciones del editor">
+        <a href="#trabajos">Trabajos</a>
+        <a href="#curriculums">Currículums</a>
+        <a href="#cv-web">CV web</a>
+      </nav>
+    </div>
+    <p id="editor-status" class="status" role="status">Cargando el contenido del sitio…</p>
+
+    <div class="editor-grid">
+      <section id="trabajos" class="panel work-panel" aria-labelledby="works-heading">
+        <h2 id="works-heading">Trabajos</h2>
+        <form id="work-form">
+          <fieldset data-editor-controls disabled>
+            <legend id="work-legend">Agregar un trabajo</legend>
+            <div class="field-row">
+              <label>Título <input name="title" type="text" maxlength="100" required></label>
+              <label>Categoría
+                <select name="category" required>
+                  <option value="grafico">Diseño Gráfico</option>
+                  <option value="web">Diseño Web</option>
+                  <option value="foto">Fotografías</option>
+                  <option value="video">Videos</option>
+                </select>
+              </label>
+            </div>
+            <label>Descripción de tu trabajo
+              <textarea name="description" rows="4" maxlength="3000" required placeholder="Cuéntame de qué trata y qué hiciste en el proyecto."></textarea>
+            </label>
+            <label>Imagen de portada
+              <input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required aria-describedby="image-help">
+              <small id="image-help">JPG, PNG, WebP o GIF. Hasta 10 MB.</small>
+              <small id="current-cover" hidden>La portada actual se conservará si dejas este campo vacío.</small>
+            </label>
+            <label>Descripción de la imagen <span class="optional">Opcional</span>
+              <input name="imageAlt" type="text" maxlength="220" placeholder="Ej. Afiche verde con formas geométricas">
+            </label>
+            <label id="video-field" hidden>Archivo de video <span class="optional">Opcional</span>
+              <input name="video" type="file" accept="video/mp4,video/webm" disabled>
+              <small>MP4 o WebM. Hasta 100 MB.</small>
+            </label>
+            <label class="check" id="remove-video-field" hidden>
+              <input name="removeVideo" type="checkbox" disabled> Quitar el video actual
+            </label>
+            <label>Enlace al proyecto <span class="optional">Opcional</span>
+              <input name="link" type="url" maxlength="2048" placeholder="https://…">
+            </label>
+            <label class="check">
+              <input name="visible" type="checkbox" checked> Mostrar en el portafolio
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="button primary" id="save-work">Agregar trabajo</button>
+              <button type="button" class="button secondary" id="cancel-work" hidden>Cancelar edición</button>
+            </div>
+          </fieldset>
+          <p id="work-status" class="status" role="status"></p>
+        </form>
+
+        <div class="list-heading">
+          <h3>Tus trabajos</h3>
+          <label class="check">
+            <input id="show-demos" type="checkbox" disabled> Mostrar ejemplos ficticios
+          </label>
+        </div>
+        <p id="settings-status" class="status" role="status"></p>
+        <p id="empty-works">Todavía no agregaste trabajos.</p>
+        <ul id="saved-works" class="saved-works" aria-label="Trabajos guardados"></ul>
+      </section>
+
+      <section id="curriculums" class="panel resume-panel" aria-labelledby="resumes-heading">
+        <h2 id="resumes-heading">Currículums</h2>
+        <p>Sube un PDF para cambiar el archivo disponible en cada sección. Hasta 15 MB por archivo.</p>
+        <form data-resume-form="docencia">
+          <fieldset data-editor-controls disabled>
+            <legend>CV de Docencia</legend>
+            <div class="resume-meta">
+              <span>Sección <strong>Docencia</strong></span>
+              <a href="http://127.0.0.1:8001/assets/cv/luis-villegas-docencia.pdf" data-view-resume target="_blank" rel="noopener">Ver PDF actual <span aria-hidden="true">↗</span></a>
+            </div>
+            <label>Seleccionar PDF
+              <input name="file" type="file" accept="application/pdf,.pdf" required>
+            </label>
+            <button class="button secondary" type="submit">Guardar PDF</button>
+          </fieldset>
+          <p class="status" data-resume-status role="status"></p>
+        </form>
+
+        <form data-resume-form="diseno">
+          <fieldset data-editor-controls disabled>
+            <legend>CV de Diseño y Producción</legend>
+            <div class="resume-meta">
+              <span>Sección <strong>Trabajos</strong></span>
+              <a href="http://127.0.0.1:8001/assets/cv/luis-villegas-diseno.pdf" data-view-resume target="_blank" rel="noopener">Ver PDF actual <span aria-hidden="true">↗</span></a>
+            </div>
+            <label>Seleccionar PDF
+              <input name="file" type="file" accept="application/pdf,.pdf" required>
+            </label>
+            <button class="button secondary" type="submit">Guardar PDF</button>
+          </fieldset>
+          <p class="status" data-resume-status role="status"></p>
+        </form>
+      </section>
+    </div>
+    <section id="cv-web" class="panel profile-panel" aria-labelledby="profile-heading">
+      <div class="profile-heading">
+        <div>
+          <h2 id="profile-heading">CV web</h2>
+          <p>La experiencia guardada también se muestra en Trayectoria, en la portada.</p>
+        </div>
+        <div class="profile-links">
+          <a href="http://127.0.0.1:8001/cv/" target="_blank" rel="noopener">Ver CV web <span aria-hidden="true">↗</span></a>
+          <a href="http://127.0.0.1:8001/#trayectoria" target="_blank" rel="noopener">Ver trayectoria <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <form id="profile-form">
+        <fieldset data-editor-controls aria-labelledby="profile-heading" disabled>
+          <details class="profile-group" open>
+            <summary>Identidad y contacto</summary>
+            <div class="profile-group-body">
+              <div class="field-row">
+                <label>Nombre <input name="name" type="text" maxlength="100" required></label>
+                <label>Titular profesional <input name="headline" type="text" maxlength="200" required></label>
+              </div>
+              <div class="field-row">
+                <label>Correo electrónico <input name="email" type="email" maxlength="160"></label>
+                <label>Teléfono <input name="phone" type="tel" maxlength="40"></label>
+              </div>
+              <div class="field-row">
+                <label>Ciudad y país <input name="location" type="text" maxlength="160"></label>
+                <label>Dirección <input name="address" type="text" maxlength="300"></label>
+              </div>
+              <label>Resumen del perfil <textarea name="summary" maxlength="3000" rows="4"></textarea></label>
+            </div>
+          </details>
+
+          <details class="profile-group" data-profile-group="areas">
+            <summary>Áreas de trabajo <span class="profile-count" data-count></span></summary>
+            <div class="profile-group-body">
+              <ol class="profile-items" data-items></ol>
+              <button type="button" class="button secondary" data-add>Agregar área</button>
+            </div>
+          </details>
+
+          <details class="profile-group" data-profile-group="experience">
+            <summary>Experiencia profesional <span class="profile-count" data-count></span></summary>
+            <div class="profile-group-body">
+              <ol class="profile-items" data-items></ol>
+              <button type="button" class="button secondary" data-add>Agregar puesto</button>
+            </div>
+          </details>
+
+          <details class="profile-group" data-profile-group="education">
+            <summary>Formación académica <span class="profile-count" data-count></span></summary>
+            <div class="profile-group-body">
+              <ol class="profile-items" data-items></ol>
+              <button type="button" class="button secondary" data-add>Agregar formación</button>
+            </div>
+          </details>
+
+          <details class="profile-group" data-profile-group="courses">
+            <summary>Formación complementaria <span class="profile-count" data-count></span></summary>
+            <div class="profile-group-body">
+              <ol class="profile-items" data-items></ol>
+              <button type="button" class="button secondary" data-add>Agregar curso</button>
+            </div>
+          </details>
+
+          <details class="profile-group" data-profile-group="skills">
+            <summary>Competencias <span class="profile-count" data-count></span></summary>
+            <div class="profile-group-body">
+              <ol class="profile-items" data-items></ol>
+              <button type="button" class="button secondary" data-add>Agregar competencia</button>
+            </div>
+          </details>
+
+          <div class="profile-footer">
+            <div class="form-actions">
+              <button class="button primary" type="submit" id="save-profile" disabled>Guardar CV web</button>
+              <button class="button secondary" type="button" id="discard-profile" disabled>Descartar cambios</button>
+              <span class="status profile-draft" id="profile-draft" role="status"></span>
+            </div>
+            <p id="profile-status" class="status" role="status"></p>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+    <noscript>Activa JavaScript para editar el portafolio.</noscript>
+  </main>
+</body>
+</html>

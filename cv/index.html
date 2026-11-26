@@ -14,6 +14,8 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="cv.css">
+  <script src="../portfolio-content.js" defer></script>
+  <script src="../profile.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#curriculum">Saltar al currículum</a>
@@ -31,15 +33,21 @@
         <p class="eyebrow">Currículum</p>
         <h1>Luis Villegas</h1>
         <p class="role">Dirección creativa · Diseño gráfico y producción crossmedia</p>
-        <p class="qualification">Fotógrafo profesional titulado</p>
-        <ul class="contact">
-          <li>Cochabamba, Bolivia</li>
+        <ul class="qualification" aria-label="Áreas de trabajo">
+          <li>Diseño Gráfico</li>
+          <li>Diseño Web</li>
+          <li>Fotografía</li>
+          <li>+IA</li>
+        </ul>
+        <ul class="contact" aria-label="Datos de contacto">
           <li><a href="mailto:villegascoca.luis@gmail.com">villegascoca.luis@gmail.com</a></li>
+          <li><a href="tel:+59176143535">+591 7614 3535</a></li>
+          <li>Ismael Céspedes entre Yuracaré y 23 de Enero, Cochabamba, Bolivia</li>
         </ul>
       </div>
       <div class="portrait">
         <span aria-hidden="true">LV</span>
-        <img id="retrato" src="../assets/portrait.webp" alt="Retrato de Luis Villegas" width="320" height="320">
+        <img id="retrato" src="../assets/portrait-futurista.webp" alt="Retrato de Luis Villegas" width="320" height="320">
       </div>
     </header>
 
@@ -93,7 +101,10 @@
             <li><h3>Egresado de Ingeniería de Sistemas</h3><p>UDABOL · 2019</p></li>
             <li><h3>Diplomado en Desarrollo de Sistemas Informáticos</h3><p>Universidad Benito Juárez (México) · 2018</p></li>
             <li><h3>Técnico Medio en Electrónica</h3><p>Carmen Guzmán de Mier · 2018</p></li>
-            <li><h3>Título de fotógrafo profesional</h3></li>
+            <li>
+              <h3>Título de fotógrafo profesional</h3>
+              <p>Título por Competencias · GAMO (Gobierno Autónomo Municipal de Oruro) · 2026</p>
+            </li>
           </ul>
         </section>
 
@@ -122,16 +133,5 @@
     </div>
   </main>
 
-  <script>
-    const printButton = document.getElementById('imprimir');
-    printButton.addEventListener('click', () => window.print());
-    printButton.hidden = false;
-
-    const portrait = document.getElementById('retrato');
-    portrait.addEventListener('error', () => { portrait.hidden = true; });
-    if (portrait.complete && !portrait.naturalWidth) {
-      portrait.hidden = true;
-    }
-  </script>
 </body>
 </html>

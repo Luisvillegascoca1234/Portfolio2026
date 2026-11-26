@@ -174,7 +174,31 @@ h1 {
   line-height: 1.4;
 }
 
-.qualification { margin-top: 5px; color: var(--label); font-size: .96rem; }
+.qualification {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.qualification li {
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, var(--label) 52%, var(--line));
+  border-radius: 999px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--label) 18%, transparent),
+    color-mix(in srgb, var(--surface) 45%, transparent)
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 15%, transparent);
+  backdrop-filter: blur(10px) saturate(135%);
+  white-space: normal;
+}
 
 .contact {
   display: flex;
@@ -187,7 +211,7 @@ h1 {
   font-size: .9rem;
 }
 
-.contact a { overflow-wrap: anywhere; }
+.identity, .profile p, .column { overflow-wrap: anywhere; }
 
 .portrait {
   position: relative;
@@ -221,6 +245,7 @@ h1 {
 }
 
 .profile p { max-width: 80ch; color: var(--muted); }
+.profile p, .entry-description, .entries p, dd { white-space: pre-line; }
 
 .sheet {
   display: grid;
@@ -230,7 +255,8 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
-.column section + section { margin-top: clamp(32px, 5vw, 52px); }
+.sheet.sheet--single { grid-template-columns: minmax(0, 1fr); }
+.column section:not([hidden]) + section { margin-top: clamp(32px, 5vw, 52px); }
 
 section h2 {
   display: flex;
@@ -353,12 +379,19 @@ h3, dt { font: 700 1rem/1.32 var(--display); }
   .eyebrow, h2 { font-size: 8pt; }
   h1 { margin-top: 4pt; font-size: 32pt; }
   .role { margin-top: 5pt; font-size: 12pt; }
-  .qualification { margin-top: 2pt; font-size: 9.5pt; }
+  .qualification { gap: 3pt; margin-top: 4pt; font-size: 8.5pt; }
+  .qualification li {
+    padding: 1pt 5pt;
+    border-color: var(--line);
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
   .contact { margin-top: 6pt; font-size: 8.5pt; }
   .portrait { grid-row: auto; width: 64pt; border-radius: 8pt; }
   .profile { grid-template-columns: minmax(52pt, auto) minmax(0, 1fr); gap: 9pt; padding-block: 11pt; }
   .sheet { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18pt; padding-top: 11pt; }
-  .column section + section { margin-top: 13pt; }
+  .column section:not([hidden]) + section { margin-top: 13pt; }
   section h2 { margin-bottom: 6pt; break-after: avoid; }
   section h2::before { width: 5pt; height: 5pt; }
   h3, .courses h3, dt { font-size: 10pt; }

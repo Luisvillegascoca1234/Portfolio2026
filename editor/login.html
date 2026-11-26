@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso al editor · Luis Villegas</title>
+  <link rel="stylesheet" href="/editor.css">
+  <script src="/login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="wrap login-layout">
+    <section class="panel login-card" aria-labelledby="login-heading">
+      <div class="brand"><span aria-hidden="true">LV</span> Editor del portafolio</div>
+      <h1 id="login-heading">Acceso al editor</h1>
+      <p id="login-description">Introduce tu usuario y contraseña para gestionar el contenido.</p>
+      <form id="login-form" method="post" action="/api/auth/login">
+        <fieldset id="login-fields" disabled>
+          <label>Usuario
+            <input name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required>
+          </label>
+          <label>Contraseña
+            <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+          </label>
+          <label id="repeat-password" hidden>Repite la contraseña
+            <input name="repeatPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required disabled>
+          </label>
+          <button type="submit" class="button primary" id="login-submit">Entrar</button>
+        </fieldset>
+        <p id="login-status" class="status" role="status">Comprobando el acceso…</p>
+      </form>
+      <a class="login-back" href="http://127.0.0.1:8001/"><span aria-hidden="true">←</span> Volver al portafolio</a>
+      <noscript>Activa JavaScript para entrar al editor.</noscript>
+    </section>
+  </main>
+</body>
+</html>

@@ -3,52 +3,186 @@
   if (!section) return;
 
   const filters = section.querySelector(".work-filters");
-  const entries = [...section.querySelectorAll(".work-entry")];
+  const grid = section.querySelector(".work-grid");
+  const demos = [...grid.querySelectorAll(".work-entry")];
+  const intro = section.querySelector(".work-intro");
   const status = section.querySelector("[data-work-status]");
   const dialog = section.querySelector(".work-dialog");
+  const fiction = dialog.querySelector(".work-fiction");
   const title = dialog.querySelector("#work-dialog-title");
   const category = dialog.querySelector(".work-dialog-category");
   const media = dialog.querySelector(".work-dialog-media");
   const copy = dialog.querySelector(".work-dialog-copy");
   const motion = section.querySelector("#work-motion-player");
+  const categories = {
+    grafico: "Diseño gráfico",
+    web: "Diseño web",
+    foto: "Fotografías",
+    video: "Videos",
+  };
+  const published = new WeakMap();
+  const empty = element("p", "work-empty");
+  empty.hidden = true;
+  grid.after(empty);
+
+  let entries = demos;
   let opener;
   let stopPlayback = () => {};
 
-  filters.hidden = false;
-  filters.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-work-filter]");
-    if (!button) return;
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
 
-    const selected = button.dataset.workFilter;
+  function galleryImage(src, alt, className) {
+    const image = element("img", className);
+    image.alt = alt;
+    image.decoding = "async";
+    image.src = src;
+    return image;
+  }
+
+  function createPublishedEntry(work) {
+    const entry = element("article", "work-entry");
+    entry.dataset.workCategory = work.category;
+    entry.dataset.workId = work.id;
+
+    const button = element("button", "work-card");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
+
+    const cover = element("span", "work-cover work-cover--upload");
+    cover.setAttribute("aria-hidden", "true");
+    if (work.image) {
+      const image = galleryImage(work.image, "");
+      image.loading = "lazy";
+      cover.append(image);
+    }
+    if (work.video) {
+      const play = element("span", "work-motion-play");
+      play.append(element("span"));
+      cover.append(play);
+    }
+
+    const info = element("span", "work-card-info");
+    const caption = element("span");
+    caption.append(
+      element("span", "work-category", categories[work.category]),
+      element("strong", "work-name", work.title),
+    );
+    const arrow = element("span", "work-arrow", "↗");
+    arrow.setAttribute("aria-hidden", "true");
+    info.append(caption, arrow);
+    button.append(cover, info);
+    entry.append(button);
+    published.set(entry, work);
+    return entry;
+  }
+
+  function applyFilter(selected, announce) {
     for (const filter of filters.querySelectorAll("button")) {
-      filter.setAttribute("aria-pressed", String(filter === button));
+      filter.setAttribute("aria-pressed", String(filter.dataset.workFilter === selected));
     }
     for (const entry of entries) {
       entry.hidden = selected !== "all" && entry.dataset.workCategory !== selected;
     }
 
     const count = entries.filter((entry) => !entry.hidden).length;
-    status.textContent = count === 1 ? "1 trabajo visible" : count + " trabajos visibles";
+    empty.hidden = count > 0;
+    empty.textContent = selected === "all"
+      ? "Aún no hay trabajos publicados."
+      : "Aún no hay trabajos de esta categoría.";
+    if (announce) status.textContent = count === 1 ? "1 trabajo visible" : count + " trabajos visibles";
+  }
+
+  function loadGallery(content) {
+    const showDemos = content?.showDemos !== false;
+    const newEntries = (content?.works ?? []).filter((work) => work.visible).map(createPublishedEntry);
+
+    if (!showDemos) {
+      for (const demo of demos) demo.remove();
+      intro.hidden = true;
+    } else if (newEntries.length) {
+      intro.textContent = "La selección incluye ejercicios ficticios identificados en sus fichas.";
+    }
+
+    grid.prepend(...newEntries);
+    entries = [...newEntries, ...(showDemos ? demos : [])];
+    applyFilter("all", false);
+    filters.hidden = entries.length === 0;
+    section.classList.remove("work-pending");
+  }
+
+  if (window.portfolioContent) section.classList.add("work-pending");
+  Promise.resolve(window.portfolioContent).then(loadGallery, () => loadGallery(null));
+
+  filters.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-work-filter]");
+    if (button) applyFilter(button.dataset.workFilter, true);
   });
 
-  section.querySelector(".work-grid").addEventListener("click", (event) => {
+  function showPublishedWork(work) {
+    copy.replaceChildren();
+    if (work.description) copy.append(element("p", "work-dialog-text", work.description));
+    if (work.link) {
+      const link = element("a", "work-dialog-link", "Ver proyecto");
+      const arrow = element("span", null, "↗");
+      arrow.setAttribute("aria-hidden", "true");
+      link.append(arrow);
+      link.href = work.link;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      copy.append(link);
+    }
+
+    media.hidden = !work.image && !work.video;
+    if (work.video) {
+      const video = element("video", "work-dialog-upload");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.setAttribute("aria-label", work.title);
+      if (work.image) video.poster = work.image;
+      video.src = work.video;
+      video.textContent = "El navegador no puede reproducir este video.";
+      media.replaceChildren(video);
+      stopPlayback = () => video.pause();
+    } else if (work.image) {
+      const image = galleryImage(work.image, work.imageAlt || work.title, "work-dialog-upload");
+      media.replaceChildren(image);
+    }
+  }
+
+  grid.addEventListener("click", (event) => {
     const button = event.target.closest(".work-card");
     if (!button || dialog.open) return;
 
     const entry = button.closest(".work-entry");
+    const work = published.get(entry);
     opener = button;
+    stopPlayback();
+    stopPlayback = () => {};
+    media.replaceChildren();
+    media.hidden = false;
+    fiction.hidden = Boolean(work);
     title.textContent = button.querySelector(".work-name").textContent;
     category.textContent = button.querySelector(".work-category").textContent;
-    copy.replaceChildren(entry.querySelector(".work-detail").content.cloneNode(true));
 
-    if (entry.dataset.workCategory === "video") {
-      media.replaceChildren(motion.content.cloneNode(true));
-      stopPlayback = createPlayer(media.querySelector(".work-player"));
+    if (work) {
+      showPublishedWork(work);
     } else {
-      const cover = button.querySelector(".work-cover").cloneNode(true);
-      const image = cover.querySelector("img");
-      if (image) image.alt = "Luz dorada y sombras diagonales en un pasillo de hormigón junto a una escalera";
-      media.replaceChildren(cover);
+      copy.replaceChildren(entry.querySelector(".work-detail").content.cloneNode(true));
+      if (entry.dataset.workCategory === "video") {
+        media.replaceChildren(motion.content.cloneNode(true));
+        stopPlayback = createPlayer(media.querySelector(".work-player"));
+      } else {
+        const cover = button.querySelector(".work-cover").cloneNode(true);
+        const image = cover.querySelector("img");
+        if (image) image.alt = "Luz dorada y sombras diagonales en un pasillo de hormigón junto a una escalera";
+        media.replaceChildren(cover);
+      }
     }
     dialog.showModal();
   });
@@ -58,6 +192,7 @@
   });
 
   dialog.addEventListener("close", () => {
+    if (dialog.open) return;
     stopPlayback();
     stopPlayback = () => {};
     media.replaceChildren();

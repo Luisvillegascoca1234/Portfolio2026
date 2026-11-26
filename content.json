@@ -1,0 +1,113 @@
+{
+  "showDemos": true,
+  "works": [],
+  "resumes": {
+    "diseno": "assets/cv/luis-villegas-diseno.pdf",
+    "docencia": "assets/cv/luis-villegas-docencia.pdf"
+  },
+  "profile": {
+    "name": "Luis Villegas",
+    "headline": "Dirección creativa · Diseño gráfico y producción crossmedia",
+    "email": "villegascoca.luis@gmail.com",
+    "phone": "+591 7614 3535",
+    "location": "Cochabamba, Bolivia",
+    "address": "Ismael Céspedes entre Yuracaré y 23 de Enero",
+    "summary": "Soy licenciado en Diseño Gráfico y Producción Crossmedia y egresado de Ingeniería de Sistemas. Mi experiencia en agencias, estudios creativos y docencia combina comunicación visual, diseño digital y aprendizaje basado en proyectos. Integro la inteligencia artificial en procesos creativos y educativos.",
+    "areas": [
+      "Diseño Gráfico",
+      "Diseño Web",
+      "Fotografía",
+      "+IA"
+    ],
+    "experience": [
+      {
+        "role": "Director creativo",
+        "organization": "Fractal Audiovisual",
+        "period": "2025 – Actualidad",
+        "description": "Dirijo la visión creativa, desarrollo conceptos visuales y lidero la creación de experiencias digitales."
+      },
+      {
+        "role": "Docente",
+        "organization": "JAC Bolivia 2000",
+        "period": "2025–2026",
+        "description": "Desarrollo contenidos académicos y acompaño a estudiantes en el fortalecimiento de competencias teóricas y prácticas."
+      },
+      {
+        "role": "Creativo y diseñador gráfico",
+        "organization": "Photograma Agencia",
+        "period": "2023–2024",
+        "description": "Desarrollé conceptos creativos, propuestas de branding y piezas para redes sociales, web, catálogos y presentaciones."
+      }
+    ],
+    "education": [
+      {
+        "title": "Licenciatura en Diseño Gráfico y Producción Crossmedia",
+        "details": "Universidad Privada Franz Tamayo (UNIFRANZ) · 2025"
+      },
+      {
+        "title": "Diplomado en Educación Superior Basado en Competencias Digitales e Inteligencia Artificial",
+        "details": "USIP · 2025"
+      },
+      {
+        "title": "Egresado de Ingeniería de Sistemas",
+        "details": "UDABOL · 2019"
+      },
+      {
+        "title": "Diplomado en Desarrollo de Sistemas Informáticos",
+        "details": "Universidad Benito Juárez (México) · 2018"
+      },
+      {
+        "title": "Técnico Medio en Electrónica",
+        "details": "Carmen Guzmán de Mier · 2018"
+      },
+      {
+        "title": "Título de fotógrafo profesional",
+        "details": "Título por Competencias · GAMO (Gobierno Autónomo Municipal de Oruro) · 2026"
+      }
+    ],
+    "courses": [
+      {
+        "title": "Investigación e innovación en educación superior digital",
+        "details": "USIP · 2025"
+      },
+      {
+        "title": "Marketing digital",
+        "details": "UDABOL · 2018"
+      },
+      {
+        "title": "Programación básica, JavaScript moderno, VS Code, Git y GitHub, Node.js y SQL",
+        "details": "Devtalles · 2025"
+      },
+      {
+        "title": "TypeScript",
+        "details": "Devtalles · 2018"
+      },
+      {
+        "title": "Excel básico a avanzado",
+        "details": "UAGRM · 2022"
+      },
+      {
+        "title": "Ofimática",
+        "details": "FAMNA · 2018"
+      }
+    ],
+    "skills": [
+      {
+        "name": "Diseño y tecnología",
+        "details": "Diseño gráfico, marketing digital, programación, bases de datos, Microsoft Office y Google Workspace."
+      },
+      {
+        "name": "Docencia",
+        "details": "Aprendizaje basado en proyectos, diseño de contenidos, evaluación formativa, inclusión digital, mentoría y Moodle."
+      },
+      {
+        "name": "Inteligencia artificial",
+        "details": "ChatGPT, Gemini, Microsoft Copilot, Claude, Canva Magic Studio, Adobe Firefly, Perplexity, Notion AI, ElevenLabs, Runway ML, Grammarly, LanguageTool y Gamma."
+      },
+      {
+        "name": "Colaboración",
+        "details": "Comunicación efectiva, trabajo en equipo, liderazgo, adaptabilidad y resolución de problemas."
+      }
+    ]
+  }
+}

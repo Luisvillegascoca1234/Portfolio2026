@@ -3,6 +3,19 @@ const themeMenu = document.querySelector('.theme-menu')
 const themeButtons = [...themeMenu.querySelectorAll('[data-set-theme]')]
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
+const localEditor = document.querySelector('[data-local-editor]')
+if (location.port === '8001' && ['127.0.0.1', 'localhost'].includes(location.hostname)) {
+  localEditor.hidden = false
+}
+
+window.portfolioContent?.then((content) => {
+  if (!content) return
+  for (const link of document.querySelectorAll('[data-resume]')) {
+    const path = content.resumes[link.dataset.resume]
+    if (path) link.href = path
+  }
+})
+
 function indicateTheme() {
   for (const button of themeButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.setTheme === root.dataset.theme))
@@ -69,7 +82,7 @@ function updateProgress() {
   const maxScroll = root.scrollHeight - innerHeight
   root.style.setProperty('--scroll', maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0)
   const cutoff = Math.min(220, innerHeight * 0.34)
-  const currentSection = sections.findLastIndex((section) => section && section.getBoundingClientRect().top <= cutoff)
+  const currentSection = sections.findLastIndex((section) => section && !section.hidden && section.getBoundingClientRect().top <= cutoff)
   if (previousSection === currentSection) return
 
   links[previousSection]?.removeAttribute('aria-current')

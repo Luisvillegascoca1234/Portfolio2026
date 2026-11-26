@@ -10,10 +10,22 @@ python -m http.server 8001 --bind 127.0.0.1
 
 Abre [la portada](http://127.0.0.1:8001/) o [el currículum](http://127.0.0.1:8001/cv/).
 
-## Actualizar los trabajos
+## Gestionar el contenido
 
-Las tarjetas y el contenido de sus fichas están en la sección `proyectos` de `index.html`. Conserva la categoría correspondiente en `data-work-category` para que el filtro siga funcionando. Guarda los recursos de cada trabajo en `assets/work/` y actualiza allí su imagen, texto alternativo y descripción. Las piezas actuales son ejemplos ficticios.
+En una segunda terminal, desde esta carpeta, inicia el editor local.
+
+```sh
+python editor_server.py
+```
+
+Abre [Gestionar contenido](http://127.0.0.1:8002/). La primera vez, crea tu usuario y contraseña. Desde el editor puedes agregar y editar trabajos por categoría, subir portadas o videos y ocultar los ejemplos ficticios.
+
+En **CV web**, edita tus datos, perfil, experiencia, formación y competencias. Al guardar, el [CV online](http://127.0.0.1:8001/cv/) muestra los cambios y [Trayectoria](http://127.0.0.1:8001/#trayectoria) usa la misma experiencia. En **Currículums**, sube el PDF de Docencia o de Diseño y Producción para actualizar su descarga.
+
+El editor guarda el contenido en `content.json`, los medios cargados en `assets/uploads/` y los CV en `assets/cv/`. El sitio lee estos archivos desde la vista previa y también desde un alojamiento estático. El editor escucha solo en esta computadora.
+
+Las versiones iniciales de los dos PDF están en `assets/cv/`. Sus modelos para impresión están en `cv/modelos/`.
 
 ## Imágenes
 
-El retrato y la portada de fotografía se generaron con ImageGen. El retrato parte de la foto suministrada por Luis y conserva su rostro, expresión y vestuario, con fondo grafito y luz cian y magenta. La portada ficticia representa un pasaje urbano de concreto sin identificar, con luz ámbar y sombras pronunciadas.
+El retrato y la portada de fotografía se trabajaron con ImageGen. El retrato parte de la foto suministrada por Luis y usa un fondo grafito con luz cian y magenta. La portada ficticia representa un pasaje urbano de concreto sin identificar, con luz ámbar y sombras pronunciadas.
