@@ -1,14 +1,22 @@
 (() => {
-  const contentUrl = new URL("content.json", document.currentScript.src);
+  const scriptUrl = document.currentScript.src;
+  const localPreview = location.port === "8001" && ["127.0.0.1", "localhost"].includes(location.hostname);
+  const workDirectories = ["assets/uploads/"];
+  const resumeDirectories = ["assets/cv/"];
+  if (localPreview) {
+    workDirectories.push("assets/editor-local/work/");
+    resumeDirectories.push("assets/editor-local/cv/");
+  }
   const categories = new Set(["grafico", "web", "foto", "video"]);
 
   function text(value) {
     return typeof value === "string" ? value.trim() : "";
   }
 
-  function assetPath(value, directory) {
+  function assetPath(value, directories) {
     const path = text(value);
-    if (!path.startsWith(directory)) return "";
+    const directory = directories.find((candidate) => path.startsWith(candidate));
+    if (!directory) return "";
 
     let segments;
     try {
@@ -43,9 +51,9 @@
       category: work.category,
       title,
       description: text(work.description),
-      image: assetPath(work.image, "assets/uploads/"),
+      image: assetPath(work.image, workDirectories),
       imageAlt: text(work.imageAlt),
-      video: assetPath(work.video, "assets/uploads/"),
+      video: assetPath(work.video, workDirectories),
       link: externalLink(work.link),
       visible: work.visible === true,
     };
@@ -79,26 +87,33 @@
     };
   }
 
-  async function readContent() {
+  async function readCatalog(filename) {
     try {
-      const response = await fetch(contentUrl, { cache: "no-store" });
+      const response = await fetch(new URL(filename, scriptUrl), { cache: "no-store" });
       if (!response.ok) return null;
 
       const content = await response.json();
       if (typeof content?.showDemos !== "boolean" || !Array.isArray(content.works)) return null;
-
-      return {
-        showDemos: content.showDemos,
-        works: content.works.map(normalizeWork).filter(Boolean),
-        profile: normalizeProfile(content.profile),
-        resumes: {
-          diseno: assetPath(content.resumes?.diseno, "assets/cv/"),
-          docencia: assetPath(content.resumes?.docencia, "assets/cv/"),
-        },
-      };
+      return content;
     } catch {
       return null;
     }
+  }
+
+  async function readContent() {
+    const draft = localPreview ? await readCatalog("content.local.json") : null;
+    const content = draft ?? await readCatalog("content.json");
+    if (!content) return null;
+
+    return {
+      showDemos: content.showDemos,
+      works: content.works.map(normalizeWork).filter(Boolean),
+      profile: normalizeProfile(content.profile),
+      resumes: {
+        diseno: assetPath(content.resumes?.diseno, resumeDirectories),
+        docencia: assetPath(content.resumes?.docencia, resumeDirectories),
+      },
+    };
   }
 
   let activeRequest;

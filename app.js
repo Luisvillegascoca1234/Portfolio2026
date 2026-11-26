@@ -4,7 +4,7 @@ const themeButtons = [...themeMenu.querySelectorAll('[data-set-theme]')]
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
 const localEditor = document.querySelector('[data-local-editor]')
-if (location.port === '8001' && ['127.0.0.1', 'localhost'].includes(location.hostname)) {
+if (localEditor && location.port === '8001' && ['127.0.0.1', 'localhost'].includes(location.hostname)) {
   localEditor.hidden = false
 }
 

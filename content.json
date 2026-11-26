@@ -1,5 +1,5 @@
 {
-  "showDemos": true,
+  "showDemos": false,
   "works": [],
   "resumes": {
     "diseno": "assets/cv/luis-villegas-diseno.pdf",
@@ -11,7 +11,6 @@
     "email": "villegascoca.luis@gmail.com",
     "phone": "+591 7614 3535",
     "location": "Cochabamba, Bolivia",
-    "address": "Ismael Céspedes entre Yuracaré y 23 de Enero",
     "summary": "Soy licenciado en Diseño Gráfico y Producción Crossmedia y egresado de Ingeniería de Sistemas. Mi experiencia en agencias, estudios creativos y docencia combina comunicación visual, diseño digital y aprendizaje basado en proyectos. Integro la inteligencia artificial en procesos creativos y educativos.",
     "areas": [
       "Diseño Gráfico",

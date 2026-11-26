@@ -43,7 +43,7 @@ class EditorError(Exception):
         self.status = status
 
 
-def atomic_write(path, contents):
+def atomic_write(path, contents, *, create_only=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
     try:
@@ -52,10 +52,17 @@ def atomic_write(path, contents):
             stream.write(contents)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(temporary, path)
+        if create_only:
+            os.link(temporary, path)
+        else:
+            os.replace(temporary, path)
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
+
+
+def catalog_bytes(data):
+    return (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
 def read_form(content_type, body):
@@ -169,12 +176,28 @@ def check_pdf(body):
 class ContentStore:
     def __init__(self, root):
         self.root = Path(root).resolve()
-        self.path = self.root / "content.json"
+        self.path = self.root / "content.local.json"
+        self.public_path = self.root / "content.json"
         self.lock = Lock()
+
+    def initialize(self):
+        with self.lock:
+            if self.path.exists():
+                return
+            try:
+                atomic_write(self.path, catalog_bytes(self.read()), create_only=True)
+            except FileExistsError:
+                pass  # An existing editor can initialize the local catalog first.
+            except (OSError, UnicodeError):
+                raise EditorError("No se pudo crear el catálogo local del editor.", 500) from None
 
     def read(self):
         try:
-            data = json.loads(self.path.read_text(encoding="utf-8-sig"))
+            try:
+                raw = self.path.read_text(encoding="utf-8-sig")
+            except FileNotFoundError:
+                raw = self.public_path.read_text(encoding="utf-8-sig")
+            data = json.loads(raw)
             if (isinstance(data, dict) and isinstance(data.get("showDemos"), bool)
                     and isinstance(data.get("works"), list) and all(isinstance(work, dict) for work in data["works"])
                     and isinstance(data.get("resumes"), dict) and RESUMES <= data["resumes"].keys()):
@@ -192,7 +215,7 @@ class ContentStore:
                     raise OSError("Upload directory must remain inside the portfolio")
                 atomic_write(destination, body)
                 created.append(destination)
-            atomic_write(self.path, (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+            atomic_write(self.path, catalog_bytes(data))
         except (OSError, UnicodeError):
             for file in created:
                 try:
@@ -240,14 +263,14 @@ class ContentStore:
             }
             uploads = []
             if "image" in files:
-                work["image"] = f"assets/uploads/{uuid4().hex}.{image_extension(files['image'])}"
+                work["image"] = f"assets/editor-local/work/{uuid4().hex}.{image_extension(files['image'])}"
                 uploads.append((work["image"], files["image"]))
             if not work["image"]:
                 raise EditorError("Selecciona una imagen de portada.")
             if flag(fields, "removeVideo") or category != "video":
                 work["video"] = ""
             if "video" in files:
-                work["video"] = f"assets/uploads/{uuid4().hex}.{video_extension(files['video'])}"
+                work["video"] = f"assets/editor-local/work/{uuid4().hex}.{video_extension(files['video'])}"
                 uploads.append((work["video"], files["video"]))
 
             if current is None:
@@ -263,7 +286,7 @@ class ContentStore:
         check_pdf(body)
         with self.lock:
             data = self.read()
-            destination = f"assets/cv/{kind}-{uuid4().hex}.pdf"
+            destination = f"assets/editor-local/cv/{kind}-{uuid4().hex}.pdf"
             data["resumes"][kind] = destination
             return self._save(data, [(destination, body)])
 
@@ -444,8 +467,10 @@ class EditorHandler(BaseHTTPRequestHandler):
 
 def make_server(root=ROOT, port=8002, auth_path=None):
     auth = EditorAuth(default_auth_path() if auth_path is None else auth_path)
+    store = ContentStore(root)
+    store.initialize()
     server = ThreadingHTTPServer(("127.0.0.1", port), EditorHandler)
-    server.store = ContentStore(root)
+    server.store = store
     server.auth = auth
     return server
 
