@@ -68,21 +68,11 @@
   cursor: pointer;
   font: 600 .83rem/1.15 var(--font-body, sans-serif);
   color: var(--text, #f5f2fd);
-  background: var(--surface, #15131c);
-  border: 1px solid var(--line, #352f45);
-  border-radius: 999px;
   transition: background-color .22s, border-color .22s, color .22s;
 }
 
-.work-filters button:hover,
 .work-player-toggle:hover {
   border-color: var(--cyan, #5ae6f9);
-}
-
-.work-filters button[aria-pressed="true"] {
-  background: var(--cyan, #5ae6f9);
-  border-color: var(--cyan, #5ae6f9);
-  color: var(--bg, #101017);
 }
 
 .work-section button:focus-visible,
@@ -593,8 +583,6 @@ html:has(.work-dialog[open]) {
 .work-tags li {
   padding: .3rem .6rem;
   color: var(--text, #f5f2fd);
-  border: 1px solid var(--line, #352f45);
-  border-radius: 999px;
   font: 500 .7rem/1.25 var(--font-mono,monospace);
 }
 
@@ -614,6 +602,9 @@ html:has(.work-dialog[open]) {
 
 .work-player-toggle {
   min-width: 6.25rem;
+  background: var(--surface, #15131c);
+  border: 1px solid var(--line, #352f45);
+  border-radius: 999px;
 }
 
 .work-player-progress {

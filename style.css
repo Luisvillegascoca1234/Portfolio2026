@@ -234,7 +234,7 @@ h2 em { color: var(--accent); font-style: normal; }
 .teaching-panel h3 { margin: 0 0 .42rem; font-size: clamp(1.15rem, 2.2vw, 1.58rem); }
 .teaching-panel article p:last-child { max-width: 52ch; color: var(--muted); }
 .teaching-topics { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; color: var(--text); font-size: .82rem; }
-.teaching-topics li { padding: .26rem .63rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb,var(--surface-raised) 75%,transparent); }
+.teaching-topics li { padding: .26rem .63rem; }
 .profile-body { display: grid; justify-items: start; gap: 1rem; color: var(--muted); font-size: clamp(.98rem,1.3vw,1.125rem); line-height: 1.75; }
 .profile-body p { max-width: 54ch; }
 .text-link { color: var(--cyan); text-underline-offset: .32rem; text-decoration-thickness: 1px; font-weight: 650; }

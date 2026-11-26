@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent
 PUBLIC_FILES = (
     "index.html",
     "style.css",
+    "glass.css",
     "app.js",
     "portfolio-content.js",
     "profile.js",
