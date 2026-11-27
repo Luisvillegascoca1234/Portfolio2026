@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6ecdf">
+  <meta name="description" content="Corteza, un estudio de peluquería de concepto en Cochabamba. Explora cortes, color y una reserva interactiva.">
+  <title>Corteza · Estudio de corte y color</title>
+  <link rel="icon" href="assets/corteza.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#inicio" aria-label="Corteza, inicio">corteza<span>.</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#catalogo">Estilos</a>
+        <a href="#transformacion">Antes y después</a>
+      </nav>
+      <a class="header-book" href="#cita">Reservar <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="portada">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> Estudio de corte y color</p>
+        <h1 id="portada">
+          <span class="hero-line">El pelo</span>
+          <span class="hero-line">tiene <em>carácter.</em></span>
+        </h1>
+        <p class="hero-description">Cortes que acompañan tu textura. Color que se siente tuyo. Un estudio en Cochabamba.</p>
+        <a class="button button-primary" href="#cita">Reserva tu cita <span aria-hidden="true">↗</span></a>
+        <a class="text-link hero-link" href="#catalogo">Explora los estilos <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/hero.webp" alt="Retrato editorial que destaca la forma y el movimiento del cabello" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section id="catalogo" class="catalog section-wrap" aria-labelledby="catalogo-heading">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="eyebrow">Corte y color</p>
+          <h2 id="catalogo-heading">Elige tu <em>estilo.</em></h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar estilos">
+          <button type="button" aria-pressed="true" aria-controls="looks" data-filter="all">Todos</button>
+          <button type="button" aria-pressed="false" aria-controls="looks" data-filter="corte">Cortes</button>
+          <button type="button" aria-pressed="false" aria-controls="looks" data-filter="color">Color</button>
+        </div>
+      </div>
+      <p id="catalog-status" class="visually-hidden" role="status"></p>
+      <div class="look-grid" id="looks">
+        <article class="look-card" data-category="corte">
+          <div class="look-media look-media-shag" data-reveal>
+            <img src="assets/look-1.webp" alt="Cabello en capas con un flequillo ligero y textura natural" loading="lazy">
+          </div>
+          <div class="look-title">
+            <h3>Shag en capas</h3><span>Bs 150</span>
+          </div>
+          <p>Capas sueltas, flequillo ligero y volumen que nace de tu propia textura.</p>
+          <a href="#cita" class="text-link select-service" data-service="shag">Elegir este corte <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="look-card" data-category="corte">
+          <div class="look-media look-media-bob" data-reveal>
+            <img src="assets/look-2.webp" alt="Corte bob oscuro de contorno definido a la altura de la mandíbula" loading="lazy">
+          </div>
+          <div class="look-title">
+            <h3>Bob escultórico</h3><span>Bs 160</span>
+          </div>
+          <p>Un contorno preciso a la altura de la mandíbula para resaltar el rostro.</p>
+          <a href="#cita" class="text-link select-service" data-service="bob">Elegir este corte <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="look-card" data-category="color">
+          <div class="look-media look-media-color" data-reveal>
+            <img src="assets/look-3.webp" alt="Cabello cobrizo con matices cálidos y reflejos luminosos" loading="lazy">
+          </div>
+          <div class="look-title">
+            <h3>Cobre tostado</h3><span>Bs 350</span>
+          </div>
+          <p>Un cobrizo cálido con profundidad y reflejos formulados para tu base.</p>
+          <a href="#cita" class="text-link select-service" data-service="cobre">Elegir este color <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="transformacion" class="transformation" aria-labelledby="transformacion-heading">
+      <div class="transformation-inner">
+        <figure class="comparison-figure">
+          <div class="comparison" id="comparison">
+            <img class="compare-after" src="assets/after.webp" alt="El mismo cabello con capas suaves y ondas que enmarcan el rostro" loading="lazy">
+            <img class="compare-before" src="assets/before.webp" alt="Cabello castaño largo con poco volumen en el contorno del rostro" loading="lazy">
+            <span class="comparison-label label-before" aria-hidden="true">Antes</span>
+            <span class="comparison-label label-after" aria-hidden="true">Después</span>
+            <span class="comparison-line" aria-hidden="true"></span>
+            <span class="comparison-handle" aria-hidden="true">↔</span>
+            <label for="split" class="visually-hidden">Comparación de antes y después</label>
+            <input id="split" class="comparison-range" type="range" min="0" max="100" value="50" aria-describedby="comparison-help" aria-valuetext="Antes 50 %, después 50 %">
+          </div>
+          <figcaption id="comparison-help">Arrastra el control o usa las flechas del teclado.</figcaption>
+        </figure>
+        <div class="transformation-copy" data-reveal>
+          <p class="eyebrow">Antes y después</p>
+          <h2 id="transformacion-heading">El cambio, <em>de cerca.</em></h2>
+          <p>Mira cómo las capas suaves enmarcan el rostro y le dan movimiento al cabello largo.</p>
+          <a class="text-link" href="#cita">Encuentra tu próximo estilo <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="cita" class="booking section-wrap" aria-labelledby="cita-heading">
+      <div class="booking-intro">
+        <p class="eyebrow">Agenda de Corteza</p>
+        <h2 id="cita-heading">Tu próxima <em>cita.</em></h2>
+        <p>Elige un servicio, un profesional y un horario. Podrás ver el precio y la duración antes de confirmar.</p>
+        <p class="demo-note">Reserva de demostración. Los horarios son simulados.</p>
+        <img class="studio-image" src="assets/studio.webp" alt="Estilista trabajando con tijeras en el estudio" loading="lazy" data-reveal>
+      </div>
+      <div class="booking-card">
+        <form id="booking-form">
+          <div class="form-fields">
+            <div class="field">
+              <label for="service">Servicio</label>
+              <select id="service" name="service" required>
+                <option value="shag">Shag en capas</option>
+                <option value="bob">Bob escultórico</option>
+                <option value="cobre">Cobre tostado</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stylist">Estilista</label>
+              <select id="stylist" name="stylist" required></select>
+            </div>
+            <div class="field field-date">
+              <label for="date">Fecha</label>
+              <input id="date" name="date" type="date" required aria-describedby="date-hint">
+              <small id="date-hint">Martes a sábado.</small>
+            </div>
+          </div>
+          <fieldset class="slot-field">
+            <legend>Horas disponibles</legend>
+            <div id="slots" class="slot-grid"></div>
+            <p id="slot-message" role="status"></p>
+          </fieldset>
+          <div class="booking-bottom">
+            <div class="booking-summary">
+              <span>Total estimado</span>
+              <output id="total" for="service stylist" aria-live="polite"></output>
+            </div>
+            <button class="button button-primary" id="confirm" type="submit">Confirmar cita <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <div id="confirmation" class="confirmation" hidden>
+          <p class="eyebrow">Demostración</p>
+          <h3 id="confirmation-title" tabindex="-1">Cita confirmada.</h3>
+          <dl id="confirmation-details"></dl>
+          <button class="button button-primary" id="book-again" type="button">Elegir otra cita <span aria-hidden="true">↗</span></button>
+        </div>
+        <noscript><p>Activa JavaScript en tu navegador para probar la reserva.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="wordmark" href="#inicio" aria-label="Corteza, volver al inicio">corteza<span>.</span></a>
+      <div><strong>Estudio de corte y color</strong><br>Cochabamba, Bolivia</div>
+      <a href="#inicio" class="text-link">Volver arriba <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="footer-note">Proyecto conceptual de peluquería.</div>
+  </footer>
+</body>
+</html>

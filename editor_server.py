@@ -16,6 +16,7 @@ from uuid import UUID, uuid4
 
 from editor_auth import AuthError, COOKIE_NAME, EditorAuth, SESSION_AGE, default_auth_path
 from editor_profile import ProfileError, validate_profile
+from portfolio_demos import DEMO_FILES
 
 
 ROOT = Path(__file__).resolve().parent
@@ -126,8 +127,8 @@ def flag(fields, name, default=False):
 
 
 def project_link(value):
-    if not value:
-        return ""
+    if not value or value in DEMO_FILES:
+        return value
     try:
         target = urlsplit(value)
         valid = target.scheme in {"https", "http"} and target.hostname and not target.netloc.endswith(":")
@@ -137,7 +138,7 @@ def project_link(value):
             return value
     except ValueError:
         pass
-    raise EditorError("El enlace debe ser una dirección válida que comience con https:// o http://.")
+    raise EditorError("El enlace debe ser una dirección http:// o https:// válida, o la ruta de una demo incluida.")
 
 
 def image_extension(body):

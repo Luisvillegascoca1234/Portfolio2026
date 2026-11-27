@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d2318">
+  <meta name="description" content="Cota Alta. Tres cafés bolivianos de origen, fichas de trazabilidad y recetas de preparación.">
+  <title>Cota Alta — Café de especialidad boliviano</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/qr-encoder.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#inicio" aria-label="Cota Alta, inicio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>COTA ALTA<span class="brand-subtitle">CAFÉ DE ORIGEN</span></span>
+      </a>
+      <nav aria-label="Principal" class="site-nav">
+        <a href="#cafes">Cafés</a>
+        <a href="#preparacion">Preparación</a>
+        <a href="#origen">Origen</a>
+      </nav>
+      <a class="trace-nav" href="#trazabilidad"><span aria-hidden="true" class="scan-mark"></span>Trazabilidad</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image optional-photo" src="assets/hero.webp" alt="" fetchpriority="high">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-label">Tostaduría de especialidad · Bolivia</p>
+          <h1 id="hero-title"><span class="hero-line">Café con </span><br><em class="hero-line">altura.</em></h1>
+          <p class="hero-intro">Tres lotes bolivianos para descubrir el café desde su origen hasta tu taza.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#cafes">Explorar cafés <span aria-hidden="true">↗</span></a>
+            <a class="hero-secondary" href="#preparacion">Guía de preparación <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cafes" class="coffee-section" aria-labelledby="coffees-title">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">La colección</p>
+            <h2 id="coffees-title">Los lotes.</h2>
+          </div>
+          <p>Del cacao a los frutos rojos. Elige un café para conocer su origen y su perfil de sabor.</p>
+        </div>
+
+        <div class="lot-grid" aria-label="Cafés de la colección">
+          <a class="lot-card lot-car" data-reveal data-lot="caranavi" href="#lote-caranavi" aria-current="true">
+            <div class="lot-art">
+              <div class="bag-fallback" aria-hidden="true"><span>COTA ALTA</span><small>CARANAVI</small></div>
+              <img class="optional-photo" src="assets/lot-1.webp" alt="Bolsa de café Cota Alta para el lote Caranavi" loading="eager" width="508" height="1024">
+            </div>
+            <div class="lot-text">
+              <p class="lot-kicker"><span>CA 01</span><span>Lavado</span></p>
+              <h3>Caranavi</h3>
+              <p>Cacao · naranja · panela</p>
+              <span class="lot-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="lot-card lot-sam" data-reveal data-lot="samaipata" href="#lote-samaipata">
+            <div class="lot-art">
+              <div class="bag-fallback" aria-hidden="true"><span>COTA ALTA</span><small>SAMAIPATA</small></div>
+              <img class="optional-photo" src="assets/lot-2.webp" alt="Bolsa de café Cota Alta para el lote Samaipata" loading="lazy" width="508" height="1024">
+            </div>
+            <div class="lot-text">
+              <p class="lot-kicker"><span>CA 02</span><span>Natural</span></p>
+              <h3>Samaipata</h3>
+              <p>Frutos rojos · ciruela · miel</p>
+              <span class="lot-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="lot-card lot-apo" data-reveal data-lot="apolo" href="#lote-apolo">
+            <div class="lot-art">
+              <div class="bag-fallback" aria-hidden="true"><span>COTA ALTA</span><small>APOLO</small></div>
+              <img class="optional-photo" src="assets/lot-3.webp" alt="Bolsa de café Cota Alta para el lote Apolo" loading="lazy" width="508" height="1024">
+            </div>
+            <div class="lot-text">
+              <p class="lot-kicker"><span>CA 03</span><span>Honey</span></p>
+              <h3>Apolo</h3>
+              <p>Durazno · caramelo · almendra</p>
+              <span class="lot-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </div>
+
+        <div id="trazabilidad" class="trace-section">
+          <article class="lot-detail" data-reveal id="lote-caranavi" aria-labelledby="lot-name">
+            <div class="lot-story">
+              <p class="eyebrow detail-eyebrow" id="lot-code">Ficha de lote · CA 01</p>
+              <h2 tabindex="-1" id="lot-name">Caranavi</h2>
+              <p class="lot-description" id="lot-description">Una taza de cuerpo medio y acidez cítrica. El cacao se abre paso con la naranja y termina con el dulzor de la panela.</p>
+              <dl class="lot-facts">
+                <div><dt>Origen</dt><dd id="lot-origin">Caranavi, La Paz</dd></div>
+                <div><dt>Altitud</dt><dd id="lot-elevation">1.550 m s. n. m.</dd></div>
+                <div><dt>Proceso</dt><dd id="lot-process">Lavado</dd></div>
+                <div><dt>Variedad</dt><dd id="lot-variety">Caturra</dd></div>
+              </dl>
+              <ul class="lot-notes" id="lot-notes" aria-label="Notas de cata">
+                <li>Cacao</li><li>Naranja</li><li>Panela</li>
+              </ul>
+            </div>
+            <aside class="trace-card" aria-labelledby="trace-title">
+              <div class="qr-frame">
+                <canvas id="lot-qr" aria-label="Código QR de la ficha de Caranavi" role="img" width="180" height="180" hidden></canvas>
+              </div>
+              <h3 id="trace-title">QR del lote</h3>
+              <p id="qr-hint">Abre la ficha con el enlace del código.</p>
+              <button id="preview-qr" class="trace-button" type="button">Probar lectura <span aria-hidden="true">↗</span></button>
+            </aside>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="preparacion" class="methods-section" aria-labelledby="methods-title">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Guía de preparación</p>
+            <h2 id="methods-title">De grano a taza.</h2>
+          </div>
+          <p>Elige cómo lo preparas. Cada receta incluye cantidades, pasos y un temporizador.</p>
+        </div>
+        <div class="methods-layout">
+          <div class="brew-guide" data-reveal>
+            <fieldset class="method-options">
+              <legend class="visually-hidden">Método de preparación</legend>
+              <input type="radio" id="method-v60" name="method" value="v60" checked>
+              <label for="method-v60">V60</label>
+              <input type="radio" id="method-prensa" name="method" value="prensa">
+              <label for="method-prensa">Prensa francesa</label>
+              <input type="radio" id="method-aeropress" name="method" value="aeropress">
+              <label for="method-aeropress">AeroPress</label>
+            </fieldset>
+            <dl class="brew-stats">
+              <div><dt>Café</dt><dd id="brew-dose">18 g</dd></div>
+              <div><dt>Agua</dt><dd id="brew-water">300 ml</dd></div>
+              <div><dt>Temperatura</dt><dd id="brew-temp">94 °C</dd></div>
+              <div><dt>Molienda</dt><dd id="brew-grind">Media</dd></div>
+            </dl>
+            <ol class="brew-steps" id="brew-steps">
+              <li>Enjuaga el filtro con agua caliente. Desecha el agua y añade el café molido.</li>
+              <li>Vierte 45 ml y espera 30 segundos para que el café libere gas.</li>
+              <li>Vierte el resto en círculos, en dos tandas. Deja que el agua termine de pasar.</li>
+            </ol>
+          </div>
+          <div class="timer-panel" data-state="ready" data-reveal>
+            <p class="eyebrow timer-head">Temporizador <span aria-hidden="true">·</span> <span id="timer-method">V60</span></p>
+            <div class="timer-dial">
+              <div id="timer-counter" class="timer-counter" role="timer" aria-live="off" aria-label="3 minutos y 0 segundos">
+                <span id="timer-time" aria-hidden="true">03:00</span>
+              </div>
+            </div>
+            <div class="timer-controls">
+              <button class="button button-gold" type="button" id="toggle-timer">Empezar</button>
+              <button class="button button-outline" type="button" id="reset-timer">Reiniciar</button>
+            </div>
+            <p id="timer-status" role="status">Listo para empezar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="origen" class="origin-section" aria-labelledby="origin-title">
+      <div class="shell origin-layout">
+        <div class="origin-art" data-reveal>
+          <img class="optional-photo" src="assets/origin.webp" alt="Ilustración fotográfica de cafetales entre montañas bolivianas" loading="lazy" width="960" height="1200">
+        </div>
+        <div class="origin-copy" data-reveal>
+          <p class="eyebrow">De Bolivia</p>
+          <h2 id="origin-title">El lugar cambia <em>el sabor.</em></h2>
+          <p>Caranavi y Apolo miran hacia los paisajes de La Paz. Samaipata se asoma a los valles cruceños. En cada ficha puedes ver cómo cambian la variedad, el proceso y las notas de cata.</p>
+          <a class="origin-link" href="#cafes">Volver a los lotes <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#inicio" aria-label="Cota Alta, volver al inicio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>COTA ALTA<span class="brand-subtitle">CAFÉ DE ORIGEN</span></span>
+      </a>
+      <p>Proyecto conceptual. La marca, los lotes y las imágenes son de demostración.</p>
+      <a class="back-top" href="#inicio">Arriba <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog id="qr-dialog" class="qr-dialog" aria-labelledby="qr-dialog-title">
+    <div class="dialog-body">
+      <form method="dialog" class="dialog-top">
+        <button class="dialog-close" aria-label="Cerrar vista previa" value="close">×</button>
+      </form>
+      <p class="eyebrow">Trazabilidad</p>
+      <h2 id="qr-dialog-title">Destino del QR</h2>
+      <p id="qr-dialog-text">El código abre la ficha de este café.</p>
+      <div class="qr-destination">
+        <span id="qr-dialog-lot">CA 01 · Caranavi</span>
+        <code id="qr-dialog-path">#lote-caranavi</code>
+      </div>
+      <a class="button button-dark" id="qr-open-link" href="#lote-caranavi">Abrir ficha del lote <span aria-hidden="true">↗</span></a>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript-note">Activa JavaScript para cambiar de lote, probar el QR y usar el temporizador.</p></noscript>
+</body>
+</html>

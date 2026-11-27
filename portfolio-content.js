@@ -45,6 +45,8 @@
     const id = text(work.id);
     const title = text(work.title);
     if (!id || !title) return null;
+    const path = text(work.link);
+    const demo = /^demos\/[a-z0-9]+(?:-[a-z0-9]+)*\/index\.html$/.test(path);
 
     return {
       id,
@@ -54,7 +56,8 @@
       image: assetPath(work.image, workDirectories),
       imageAlt: text(work.imageAlt),
       video: assetPath(work.video, workDirectories),
-      link: externalLink(work.link),
+      link: demo ? new URL(path, scriptUrl).href : externalLink(path),
+      demo,
       visible: work.visible === true,
     };
   }

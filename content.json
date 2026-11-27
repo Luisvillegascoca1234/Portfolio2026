@@ -1,6 +1,40 @@
 {
   "showDemos": false,
-  "works": [],
+  "works": [
+    {
+      "id": "08bbcee93ffa5890b169e2c93c69d004",
+      "category": "web",
+      "title": "Corteza · Peluquería",
+      "description": "Sitio conceptual para un estudio de corte y color. Combina un catálogo de estilos, un comparador de antes y después y una agenda interactiva con precios y horarios simulados.",
+      "imageAlt": "Portada de Corteza con un retrato editorial y tipografía borgoña sobre fondo crema",
+      "link": "demos/corteza/index.html",
+      "image": "assets/uploads/demo-corteza.webp",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "2ec9f731a1e4555b8236dfcbc3c3af36",
+      "category": "web",
+      "title": "Umbral · Gimnasio",
+      "description": "Sitio conceptual para un club de entrenamiento. Permite filtrar clases por objetivo, nivel y horario, reproducir avances en video y simular una reserva de prueba.",
+      "imageAlt": "Portada de Umbral con tipografía verde lima y una atleta entrenando con cuerdas",
+      "link": "demos/umbral/index.html",
+      "image": "assets/uploads/demo-umbral.webp",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "904f532cdd095ef0aa0bebb5671adf9f",
+      "category": "web",
+      "title": "Cota Alta · Cafetería",
+      "description": "Sitio conceptual para una tostaduría boliviana. Presenta tres lotes, códigos QR de trazabilidad y guías de preparación con un temporizador interactivo.",
+      "imageAlt": "Portada de Cota Alta con dos empaques de café sobre piedra oscura y letras color ámbar",
+      "link": "demos/cota-alta/index.html",
+      "image": "assets/uploads/demo-cota-alta.webp",
+      "video": "",
+      "visible": true
+    }
+  ],
   "resumes": {
     "diseno": "assets/cv/luis-villegas-diseno.pdf",
     "docencia": "assets/cv/luis-villegas-docencia.pdf"

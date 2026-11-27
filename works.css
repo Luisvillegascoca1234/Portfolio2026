@@ -123,6 +123,41 @@
   box-shadow: 0 12px 45px #09071272;
 }
 
+.work-entry--demo {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-entry--demo > .work-card {
+  flex: 1;
+  height: auto;
+  border-radius: 1rem 1rem 0 0;
+}
+
+.work-demo-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .65rem clamp(1rem,3vw,1.8rem);
+  color: var(--cyan, #5ae6f9);
+  border: 1px solid var(--line, #352f45);
+  border-top: 0;
+  border-radius: 0 0 1rem 1rem;
+  background: var(--surface-raised, #191927);
+  font: 650 .9rem/1.3 var(--font-body, sans-serif);
+  text-decoration: none;
+  text-underline-offset: .2em;
+  transition: background-color .22s, border-color .22s;
+}
+
+.work-demo-link:is(:hover,:focus-visible) {
+  border-color: var(--cyan, #5ae6f9);
+  background: var(--surface, #15131c);
+  text-decoration: underline;
+}
+
 .work-cover {
   position: relative;
   isolation: isolate;
@@ -626,6 +661,7 @@ html:has(.work-dialog[open]) {
 
 @media (prefers-reduced-motion: reduce) {
   .work-section button,
+  .work-demo-link,
   .work-card .work-poster,
   .work-card .work-mockup,
   .work-card .work-motion-orbit,

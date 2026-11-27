@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120f">
+  <meta name="description" content="UMBRAL, club de entrenamiento. Explora clases de fuerza, condición y movilidad y reserva una sesión de prueba.">
+  <title>UMBRAL — Club de entrenamiento</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#clases">Ir a las clases</a>
+  <header class="site-header">
+    <div class="site-width header-inner">
+      <a class="brand" href="#inicio" aria-label="Umbral, inicio"><span class="brand-mark" aria-hidden="true"></span>UMBRAL<span class="brand-dot" aria-hidden="true">.</span></a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#clases">Clases</a>
+        <a href="#primera-sesion">Primera sesión</a>
+      </nav>
+      <button class="button button-outline header-book" type="button" data-book>Reservar prueba <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="site-width hero-inner">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Club de entrenamiento</p>
+        <h1 id="hero-title"><span class="hero-line">SUBE EL</span> <span class="hero-line"><em>UMBRAL.</em></span></h1>
+        <p class="hero-copy">Fuerza, condición y movilidad. Elige una clase guiada que encaje con tu nivel y tu horario.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#clases">Explorar clases <span aria-hidden="true">↓</span></a>
+          <button class="button button-quiet" type="button" data-book>Reservar prueba <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="class-section site-width" id="clases" aria-labelledby="classes-title">
+      <header class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Agenda semanal</p>
+          <h2 id="classes-title">ELIGE TU CLASE<span class="accent">.</span></h2>
+        </div>
+        <p>Filtra por lo que quieres entrenar y encuentra una sesión para tu semana.</p>
+      </header>
+      <form id="filters" class="filters" aria-label="Filtros de clases">
+        <label>Objetivo
+          <select name="goal">
+            <option value="">Todos los objetivos</option>
+            <option value="fuerza">Fuerza</option>
+            <option value="condicion">Condición</option>
+            <option value="movilidad">Movilidad</option>
+          </select>
+        </label>
+        <label>Nivel
+          <select name="level">
+            <option value="">Todos los niveles</option>
+            <option value="inicial">Inicial</option>
+            <option value="intermedio">Intermedio</option>
+            <option value="avanzado">Avanzado</option>
+          </select>
+        </label>
+        <label>Día
+          <select name="day">
+            <option value="">Cualquier día</option>
+            <option value="lunes">Lunes</option>
+            <option value="martes">Martes</option>
+            <option value="miercoles">Miércoles</option>
+            <option value="jueves">Jueves</option>
+            <option value="viernes">Viernes</option>
+            <option value="sabado">Sábado</option>
+          </select>
+        </label>
+        <label>Horario
+          <select name="period">
+            <option value="">Cualquier horario</option>
+            <option value="manana">Mañana</option>
+            <option value="tarde">Tarde</option>
+            <option value="noche">Noche</option>
+          </select>
+        </label>
+        <button class="button button-reset" id="reset-filters" type="reset" disabled>Limpiar filtros <span aria-hidden="true">↻</span></button>
+      </form>
+      <p class="results-count" id="results-count" role="status"></p>
+      <div class="class-grid" id="class-results"></div>
+      <template id="class-template">
+        <article class="class-card">
+          <div class="class-image">
+            <img width="640" height="400" alt="" decoding="async" loading="lazy">
+            <span class="class-category"></span>
+          </div>
+          <div class="class-body">
+            <h3></h3>
+            <p class="class-description"></p>
+            <p class="class-schedule"><span class="signal" aria-hidden="true"></span><span></span></p>
+            <button class="button class-link" type="button">Ver clase <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </template>
+      <div class="empty-state" id="no-results" hidden>
+        <h3>No encontramos una clase con esos filtros.</h3>
+        <p>Prueba con otro día, nivel u horario.</p>
+        <button class="button button-outline" type="button" form="filters" data-reset>Ver todas las clases <span aria-hidden="true">↗</span></button>
+      </div>
+      <noscript><p>Activa JavaScript para consultar el horario y probar la reserva.</p></noscript>
+    </section>
+
+    <section class="first-section" id="primera-sesion" aria-labelledby="first-title">
+      <div class="site-width first-inner">
+        <div class="first-cta">
+          <div>
+            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Primera sesión</p>
+            <h2 id="first-title">TU PRIMER<br>ENTRENAMIENTO<span class="accent">.</span></h2>
+          </div>
+          <button class="button button-primary" type="button" data-book>Reservar prueba <span aria-hidden="true">↗</span></button>
+        </div>
+        <ol class="trial-steps">
+          <li><span aria-hidden="true">01</span><div><h3>Elige tu ritmo</h3><p>Consulta el nivel y la intensidad antes de decidir.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h3>Reserva un horario</h3><p>Selecciona la clase y el turno para tu sesión de prueba.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><h3>Llega con tiempo</h3><p>Trae agua y ropa cómoda. Las sesiones empiezan puntuales.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-width footer-inner">
+      <a class="brand" href="#inicio" aria-label="Umbral, volver al inicio"><span class="brand-mark" aria-hidden="true"></span>UMBRAL<span class="brand-dot" aria-hidden="true">.</span></a>
+      <p>Proyecto conceptual de diseño web</p>
+      <a href="#inicio" class="footer-link">Volver arriba <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="class-dialog" aria-labelledby="detail-title">
+    <div class="dialog-content">
+      <button class="button dialog-close" type="button" data-close aria-label="Cerrar detalle" autofocus>×</button>
+      <div class="detail-media" id="detail-media">
+        <div class="preview-stage" id="preview-stage" hidden>
+          <img id="preview-image" alt="">
+          <p id="preview-caption" aria-live="off"></p>
+        </div>
+        <video id="detail-video" controls muted playsinline preload="none" hidden></video>
+        <button class="button preview-button" id="play-preview" type="button">Ver avance <span aria-hidden="true">▶</span></button>
+        <progress id="preview-progress" max="100" value="0" aria-label="Progreso del avance" hidden></progress>
+      </div>
+      <div class="dialog-body">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span><span id="detail-goal"></span></p>
+        <h2 id="detail-title"></h2>
+        <p id="detail-description"></p>
+        <div class="detail-facts">
+          <p><span>Duración</span><strong id="detail-duration"></strong></p>
+          <p><span>Nivel</span><strong id="detail-level"></strong></p>
+          <p><span>Intensidad</span><strong class="intensity" id="detail-intensity"></strong></p>
+        </div>
+        <label class="dialog-label" for="detail-schedule">Horario de la sesión</label>
+        <select id="detail-schedule"></select>
+        <button class="button button-primary dialog-cta" id="book-class" type="button">Probar esta clase <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <div class="dialog-content dialog-body">
+      <button class="button dialog-close" type="button" data-close aria-label="Cerrar reserva" autofocus>×</button>
+      <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Reserva de demostración</p>
+      <div id="booking-fields">
+        <h2 id="booking-title">TU PRIMERA SESIÓN<span class="accent">.</span></h2>
+        <form id="booking-form">
+          <label>Clase
+            <select id="booking-class" name="class" required></select>
+          </label>
+          <label>Horario
+            <select id="booking-schedule" name="schedule" required></select>
+          </label>
+          <label>Tu nombre
+            <input name="name" type="text" placeholder="Ej. Camila" required maxlength="80">
+          </label>
+          <p class="booking-note">Los datos de esta prueba se quedan en tu navegador durante la sesión.</p>
+          <button class="button button-primary" type="submit">Simular reserva <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+      <div id="booking-confirmation" hidden>
+        <h2 id="confirmation-title" tabindex="-1">RESERVA SIMULADA<span class="accent">.</span></h2>
+        <p id="confirmation-text"></p>
+        <button class="button button-primary" type="button" data-close>Volver al sitio <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

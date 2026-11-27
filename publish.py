@@ -13,6 +13,7 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 from urllib.parse import urlsplit
 
 from editor_profile import PROFILE_KEYS, validate_profile
+from portfolio_demos import DEMO_FILES
 
 
 ROOT = Path(__file__).resolve().parent
@@ -115,7 +116,7 @@ def public_catalog(root, source, allow_local):
         if item["id"] in seen_ids:
             raise PublishError("Hay dos trabajos visibles con el mismo identificador.")
         seen_ids.add(item["id"])
-        if item["link"]:
+        if item["link"] and item["link"] not in DEMO_FILES:
             url = urlsplit(item["link"])
             if url.scheme not in {"http", "https"} or not url.hostname or url.username is not None or url.password is not None:
                 raise PublishError("Un trabajo visible contiene un enlace público inválido.")
@@ -269,6 +270,9 @@ def build(root, output):
 
     catalog, media = public_catalog(root, required_file(root, "content.json"), allow_local=False)
     public_files = {name: required_file(root, name) for name in PUBLIC_FILES}
+    for work in catalog["works"]:
+        for relative in DEMO_FILES.get(work["link"], ()):
+            public_files[relative] = required_file(root, relative)
     homepage = PublicMarkup(public_files.pop("index.html").read_text(encoding="utf-8-sig"), catalog["resumes"]).render()
     payload = catalog_bytes(catalog)
 

@@ -44,14 +44,29 @@
     return image;
   }
 
+  function projectLink(work, className) {
+    const demo = work.demo === true;
+    const link = element("a", className, demo ? "Abrir demo" : "Ver proyecto");
+    const arrow = element("span", null, "↗");
+    arrow.setAttribute("aria-hidden", "true");
+    link.append(arrow);
+    link.href = work.link;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    if (demo) link.setAttribute("aria-label", `Abrir demo de ${work.title} en una pestaña nueva`);
+    return link;
+  }
+
   function createPublishedEntry(work) {
     const entry = element("article", "work-entry");
     entry.dataset.workCategory = work.category;
     entry.dataset.workId = work.id;
+    const linkedDemo = work.demo === true && Boolean(work.link);
 
     const button = element("button", "work-card");
     button.type = "button";
     button.setAttribute("aria-haspopup", "dialog");
+    if (linkedDemo) button.setAttribute("aria-label", `Ver detalles de ${work.title}`);
 
     const cover = element("span", "work-cover work-cover--upload");
     cover.setAttribute("aria-hidden", "true");
@@ -72,11 +87,15 @@
       element("span", "work-category", categories[work.category]),
       element("strong", "work-name", work.title),
     );
-    const arrow = element("span", "work-arrow", "↗");
+    const arrow = element("span", "work-arrow", linkedDemo ? "+" : "↗");
     arrow.setAttribute("aria-hidden", "true");
     info.append(caption, arrow);
     button.append(cover, info);
     entry.append(button);
+    if (linkedDemo) {
+      entry.classList.add("work-entry--demo");
+      entry.append(projectLink(work, "work-demo-link"));
+    }
     published.set(entry, work);
     return entry;
   }
@@ -126,16 +145,7 @@
   function showPublishedWork(work) {
     copy.replaceChildren();
     if (work.description) copy.append(element("p", "work-dialog-text", work.description));
-    if (work.link) {
-      const link = element("a", "work-dialog-link", "Ver proyecto");
-      const arrow = element("span", null, "↗");
-      arrow.setAttribute("aria-hidden", "true");
-      link.append(arrow);
-      link.href = work.link;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      copy.append(link);
-    }
+    if (work.link) copy.append(projectLink(work, "work-dialog-link"));
 
     media.hidden = !work.image && !work.video;
     if (work.video) {
@@ -166,7 +176,7 @@
     stopPlayback = () => {};
     media.replaceChildren();
     media.hidden = false;
-    fiction.hidden = Boolean(work);
+    fiction.hidden = Boolean(work && !(work.demo === true && work.link));
     title.textContent = button.querySelector(".work-name").textContent;
     category.textContent = button.querySelector(".work-category").textContent;
 
