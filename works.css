@@ -362,8 +362,15 @@
 }
 
 .work-cover--tiktok .work-motion-play {
+  z-index: 2;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
+  background: #150f22b8;
+}
+
+.work-cover--tiktok:has(img) .work-motion-play {
+  inset: auto 6% 10% auto;
+  transform: none;
 }
 
 .work-card:is(:hover,:focus-visible) .work-cover--tiktok .work-motion-play {
@@ -382,6 +389,20 @@
 .work-card:is(:hover,:focus-visible) .work-cover--photo img,
 .work-card:is(:hover,:focus-visible) .work-cover--upload img {
   transform: scale(1.065);
+}
+
+.work-cover--tiktok .work-tiktok-backdrop {
+  position: absolute;
+  inset: 0;
+  filter: blur(16px) brightness(.54) saturate(.82);
+  scale: 1.14;
+}
+
+.work-entry--tiktok .work-cover--upload img:not(.work-tiktok-backdrop) {
+  position: relative;
+  z-index: 1;
+  object-fit: contain;
+  transform: none;
 }
 
 .work-entry[data-work-category="foto"] .work-cover--upload {

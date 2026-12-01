@@ -138,11 +138,11 @@
     {
       "id": "tiktok-7626119198007184648",
       "category": "video",
-      "title": "Autos disponibles · Yango Rocket",
+      "title": "Yango Rocket",
       "description": "Yango Rocket presenta los requisitos para empezar a trabajar con Rocket Taxi.",
-      "imageAlt": "",
+      "imageAlt": "Vista desde arriba de un hombre entre dos autos de la flota de Yango.",
       "link": "https://www.tiktok.com/@yango.rocket/video/7626119198007184648?lang=es",
-      "image": "",
+      "image": "assets/uploads/video-yango-rocket.webp",
       "video": "",
       "visible": true,
       "featured": true
@@ -152,9 +152,9 @@
       "category": "video",
       "title": "Visa Sarajevo · José Madero en Bolivia",
       "description": "Hit N Music Bolivia explica la Visa Sarajevo para el concierto de José Madero en Bolivia.",
-      "imageAlt": "",
+      "imageAlt": "Un presentador de camiseta azul sostiene un teléfono sobre el rótulo Visa Sarajevo.",
       "link": "https://www.tiktok.com/@hitnmusicbol/video/7429138415997783302?lang=es",
-      "image": "",
+      "image": "assets/uploads/video-visa-sarajevo.webp",
       "video": "",
       "visible": true
     }

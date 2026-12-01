@@ -74,12 +74,16 @@
 
     const cover = element("span", "work-cover work-cover--upload");
     cover.setAttribute("aria-hidden", "true");
+    if (linkedTikTok) cover.classList.add("work-cover--tiktok");
     if (work.image) {
       const image = galleryImage(work.image, "");
       image.loading = "lazy";
+      if (linkedTikTok) {
+        const backdrop = image.cloneNode();
+        backdrop.className = "work-tiktok-backdrop";
+        cover.append(backdrop);
+      }
       cover.append(image);
-    } else if (linkedTikTok) {
-      cover.classList.add("work-cover--tiktok");
     }
     if (work.video || linkedTikTok) {
       const play = element("span", "work-motion-play");
