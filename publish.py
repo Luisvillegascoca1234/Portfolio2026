@@ -23,6 +23,7 @@ PUBLIC_FILES = (
     "glass.css",
     "app.js",
     "portfolio-content.js",
+    "portfolio-tools.js",
     "profile.js",
     "works.css",
     "works.js",
@@ -31,6 +32,15 @@ PUBLIC_FILES = (
     "assets/portrait-futurista.webp",
     "assets/space-grotesk.woff2",
     "assets/space-grotesk-OFL.txt",
+    "assets/tool-logos/LICENSE-lobe-icons.txt",
+    "assets/tool-logos/adobe-firefly.svg",
+    "assets/tool-logos/canva.svg",
+    "assets/tool-logos/capcut.svg",
+    "assets/tool-logos/figma.svg",
+    "assets/tool-logos/illustrator.svg",
+    "assets/tool-logos/photoshop.svg",
+    "assets/tool-logos/premiere-pro.svg",
+    "assets/tool-logos/runway.svg",
 )
 CATEGORIES = {"grafico", "web", "foto", "video"}
 RESUMES = ("diseno", "docencia")

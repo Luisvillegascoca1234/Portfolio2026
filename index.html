@@ -31,6 +31,7 @@
   <script src="profile.js" defer></script>
   <script src="app.js" defer></script>
   <script src="works.js" defer></script>
+  <script src="portfolio-tools.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -237,6 +238,77 @@
       </template>
     </section>
 
+    <section id="herramientas" class="section shell software-section" aria-labelledby="tools-title">
+      <div class="software-heading">
+        <h2 id="tools-title">Herramientas<em>.</em></h2>
+        <button type="button" class="button button-line tools-search-trigger" data-open-tools aria-haspopup="dialog" aria-controls="tools-dialog" hidden>Buscar <kbd aria-hidden="true">Ctrl K</kbd></button>
+      </div>
+      <div class="tools-layout">
+        <div class="tool-groups">
+          <div class="tool-group" role="group" aria-labelledby="tools-graphic" data-tool-group>
+            <h3 id="tools-graphic" data-tool-group-title>Diseño gráfico</h3>
+            <div class="tool-group-list">
+              <button type="button" class="software-tool" data-tool="photoshop" data-detail="Retoque fotográfico, fotomontajes y preparación de imágenes para piezas digitales." aria-pressed="true">
+                <img class="tool-logo" src="assets/tool-logos/photoshop.svg" alt="" width="36" height="36">
+                <span data-tool-title>Photoshop</span>
+              </button>
+              <button type="button" class="software-tool" data-tool="illustrator" data-detail="Logotipos, ilustración vectorial y sistemas gráficos de marca." aria-pressed="false">
+                <img class="tool-logo" src="assets/tool-logos/illustrator.svg" alt="" width="36" height="36">
+                <span data-tool-title>Illustrator</span>
+              </button>
+            </div>
+          </div>
+          <div class="tool-group" role="group" aria-labelledby="tools-web" data-tool-group>
+            <h3 id="tools-web" data-tool-group-title>Web e interfaces</h3>
+            <div class="tool-group-list">
+              <button type="button" class="software-tool" data-tool="figma" data-detail="Diseño de interfaces y prototipos interactivos para sitios web." aria-pressed="false">
+                <img class="tool-logo" src="assets/tool-logos/figma.svg" alt="" width="36" height="36">
+                <span data-tool-title>Figma</span>
+              </button>
+            </div>
+          </div>
+          <div class="tool-group" role="group" aria-labelledby="tools-video" data-tool-group>
+            <h3 id="tools-video" data-tool-group-title>Edición de video</h3>
+            <div class="tool-group-list">
+              <button type="button" class="software-tool" data-tool="premiere" data-detail="Montaje, edición de audio y ajustes de color para piezas audiovisuales." aria-pressed="false">
+                <img class="tool-logo" src="assets/tool-logos/premiere-pro.svg" alt="" width="36" height="36">
+                <span data-tool-title>Premiere Pro</span>
+              </button>
+              <button type="button" class="software-tool" data-tool="capcut" data-detail="Edición, subtítulos y adaptación de videos verticales para redes sociales." aria-pressed="false">
+                <img class="tool-logo" src="assets/tool-logos/capcut.svg" alt="" width="36" height="36">
+                <span data-tool-title>CapCut</span>
+              </button>
+            </div>
+          </div>
+          <div class="tool-group" role="group" aria-labelledby="tools-ai" data-tool-group>
+            <h3 id="tools-ai" data-tool-group-title>IA creativa</h3>
+            <div class="tool-group-list">
+              <button type="button" class="software-tool" data-tool="firefly" data-detail="Generación de imágenes y variaciones para explorar una dirección de arte." aria-pressed="false">
+                <img class="tool-logo" src="assets/tool-logos/adobe-firefly.svg" alt="" width="36" height="36">
+                <span data-tool-title>Adobe Firefly</span>
+              </button>
+              <button type="button" class="software-tool" data-tool="runway" data-detail="Exploración de video generativo y pruebas de movimiento para conceptos visuales." aria-pressed="false">
+                <img class="tool-logo" src="assets/tool-logos/runway.svg" alt="" width="36" height="36">
+                <span data-tool-title>Runway ML</span>
+              </button>
+              <button type="button" class="software-tool" data-tool="canva" data-detail="Pruebas de composición y adaptación de piezas a distintos formatos." aria-pressed="false">
+                <img class="tool-logo" src="assets/tool-logos/canva.svg" alt="" width="36" height="36">
+                <span data-tool-title>Canva Magic Studio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <article class="tool-detail" aria-live="polite" aria-atomic="true">
+          <img class="tool-logo tool-detail-logo" src="assets/tool-logos/photoshop.svg" alt="" width="76" height="76" data-tool-logo>
+          <div>
+            <p class="tool-detail-category" data-tool-category>Diseño gráfico</p>
+            <h3 data-tool-current>Photoshop</h3>
+            <p data-tool-detail>Retoque fotográfico, fotomontajes y preparación de imágenes para piezas digitales.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="docencia" class="section shell teaching-section reveal" aria-labelledby="teaching-heading">
       <div class="section-heading">
         <p class="eyebrow">Docencia</p>
@@ -314,5 +386,15 @@
     <a class="text-link" href="http://127.0.0.1:8002/" data-local-editor target="_blank" rel="noopener" hidden>Gestionar contenido <span aria-hidden="true">↗</span></a>
     <a class="text-link" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
   </footer>
+  <dialog id="tools-dialog" aria-labelledby="tools-dialog-title">
+    <div class="tools-dialog-header">
+      <h2 id="tools-dialog-title">Buscar herramientas</h2>
+      <form method="dialog"><button type="submit" class="button button-small button-line" aria-label="Cerrar búsqueda">×</button></form>
+    </div>
+    <label for="tool-search">Nombre o categoría</label>
+    <input id="tool-search" type="search" placeholder="Por ejemplo, edición de video" autocomplete="off" autofocus>
+    <ul id="tool-results" class="tools-results"></ul>
+    <p id="tool-status" role="status" class="tools-search-status"></p>
+  </dialog>
 </body>
 </html>
