@@ -92,9 +92,15 @@
 }
 
 .work-grid {
+  --work-grid-gap: clamp(.9rem, 2vw, 1.7rem);
+  --tiktok-card-width: 18rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.9rem, 2vw, 1.7rem);
+  gap: var(--work-grid-gap);
+}
+
+.work-grid:has(> .work-entry--tiktok:not([hidden])) {
+  align-items: start;
 }
 
 .work-entry {
@@ -126,6 +132,11 @@
 :is(.work-entry--demo,.work-entry--tiktok) {
   display: flex;
   flex-direction: column;
+}
+
+.work-entry--tiktok {
+  justify-self: center;
+  width: min(100%, var(--tiktok-card-width));
 }
 
 :is(.work-entry--demo,.work-entry--tiktok) > .work-card {
@@ -354,6 +365,7 @@
 }
 
 .work-cover--tiktok {
+  aspect-ratio: 9 / 16;
   background:
     radial-gradient(ellipse at 28% 82%, #12a8a94d, transparent 66%),
     radial-gradient(ellipse at 86% 20%, #b33c685c, transparent 67%),
@@ -362,7 +374,7 @@
 }
 
 .work-cover--tiktok .work-motion-play {
-  z-index: 2;
+  z-index: 1;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
   background: #150f22b8;
@@ -387,22 +399,12 @@
 }
 
 .work-card:is(:hover,:focus-visible) .work-cover--photo img,
-.work-card:is(:hover,:focus-visible) .work-cover--upload img {
+.work-card:is(:hover,:focus-visible) .work-cover--upload:not(.work-cover--tiktok) img {
   transform: scale(1.065);
 }
 
-.work-cover--tiktok .work-tiktok-backdrop {
-  position: absolute;
-  inset: 0;
-  filter: blur(16px) brightness(.54) saturate(.82);
-  scale: 1.14;
-}
-
-.work-entry--tiktok .work-cover--upload img:not(.work-tiktok-backdrop) {
-  position: relative;
-  z-index: 1;
+.work-cover--tiktok img {
   object-fit: contain;
-  transform: none;
 }
 
 .work-entry[data-work-category="foto"] .work-cover--upload {
@@ -520,6 +522,14 @@
   font: 700 clamp(1.28rem,3vw,2rem)/1.04 var(--font-display,sans-serif);
   letter-spacing: -.036em;
   overflow-wrap: anywhere;
+}
+
+.work-entry--tiktok .work-card-info {
+  padding: 1rem;
+}
+
+.work-entry--tiktok .work-name {
+  font-size: clamp(1.28rem, 2.2vw, 1.55rem);
 }
 
 .work-arrow {
@@ -729,6 +739,15 @@ html:has(.work-dialog[open]) {
 @media (max-width: 630px) {
   .work-header { align-items: flex-start; flex-direction: column; margin-bottom: 1.35rem; gap: .8rem; }
   .work-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 631px) {
+  .work-grid[data-current-filter="video"]:not(:has(> .work-entry:not(.work-entry--tiktok, [hidden]))) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    align-items: stretch;
+    max-width: calc(2 * var(--tiktok-card-width) + var(--work-grid-gap));
+    margin-inline: auto;
+  }
 }
 
 @media (min-width: 380px) {

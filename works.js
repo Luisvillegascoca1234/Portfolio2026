@@ -78,11 +78,6 @@
     if (work.image) {
       const image = galleryImage(work.image, "");
       image.loading = "lazy";
-      if (linkedTikTok) {
-        const backdrop = image.cloneNode();
-        backdrop.className = "work-tiktok-backdrop";
-        cover.append(backdrop);
-      }
       cover.append(image);
     }
     if (work.video || linkedTikTok) {
