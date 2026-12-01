@@ -2,6 +2,51 @@
   "showDemos": false,
   "works": [
     {
+      "id": "grafico-umbral-campana",
+      "title": "Umbral · Campaña de entrenamiento",
+      "description": "Cartel para el club de entrenamiento Umbral. La tipografía condensada y el verde lima unifican las fotografías de fuerza, condición y movilidad.",
+      "imageAlt": "Cartel verde lima con el lema «Sube el umbral» junto a tres atletas que practican fuerza, condición y movilidad.",
+      "image": "assets/uploads/grafico-umbral-campana.webp",
+      "link": "demos/umbral/index.html",
+      "featured": true,
+      "category": "grafico",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "grafico-corteza-editorial",
+      "title": "Corteza · Forma, textura y color",
+      "description": "Cuaderno editorial de corte y color con composición asimétrica, tipografía serif y una paleta borgoña y crema. Los tres retratos anuncian estilos del catálogo web.",
+      "imageAlt": "Cuaderno editorial en borgoña y crema con retratos de shag en capas, bob escultórico y ondas cobrizas.",
+      "image": "assets/uploads/grafico-corteza-editorial.webp",
+      "link": "demos/corteza/index.html",
+      "category": "grafico",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "grafico-cota-alta-empaque",
+      "title": "Cota Alta · Sistema de empaques",
+      "description": "El sistema distingue Caranavi, Samaipata y Apolo por color. El frente identifica cada origen y el reverso reúne los datos del lote y sus notas de cata.",
+      "imageAlt": "Tres bolsas etiquetadas en crema, terracota y verde oliva junto a una ampliación de la etiqueta posterior de Apolo.",
+      "image": "assets/uploads/grafico-cota-alta-empaque.webp",
+      "link": "demos/cota-alta/index.html",
+      "category": "grafico",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "grafico-cota-alta-guia-v60",
+      "title": "Cota Alta · Guía V60",
+      "description": "Guía editorial basada en la receta y el temporizador del sitio. Destaca la dosis, la temperatura y los tres pasos de preparación con pictogramas.",
+      "imageAlt": "Guía V60 con un paisaje cafetero, tres pasos ilustrados y medidas de 18 gramos de café, 300 mililitros de agua y 94 grados Celsius.",
+      "image": "assets/uploads/grafico-cota-alta-guia-v60.webp",
+      "link": "demos/cota-alta/index.html",
+      "category": "grafico",
+      "video": "",
+      "visible": true
+    },
+    {
       "id": "08bbcee93ffa5890b169e2c93c69d004",
       "category": "web",
       "title": "Corteza · Peluquería",

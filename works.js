@@ -47,14 +47,16 @@
 
   function projectLink(work, className) {
     const demo = work.demo === true;
-    const link = element("a", className, demo ? "Abrir demo" : work.tiktokId ? "Ver en TikTok" : "Ver proyecto");
+    const relatedSite = demo && work.category === "grafico";
+    const label = relatedSite ? "Ver sitio web" : demo ? "Abrir demo" : work.tiktokId ? "Ver en TikTok" : "Ver proyecto";
+    const link = element("a", className, label);
     const arrow = element("span", null, "↗");
     arrow.setAttribute("aria-hidden", "true");
     link.append(arrow);
     link.href = work.link;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    if (demo) link.setAttribute("aria-label", `Abrir demo de ${work.title} en una pestaña nueva`);
+    if (demo) link.setAttribute("aria-label", `${label} de ${work.title} (abre en una pestaña nueva)`);
     if (work.tiktokId) link.setAttribute("aria-label", `Ver en TikTok el video ${work.title} (abre en una pestaña nueva)`);
     return link;
   }
