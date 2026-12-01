@@ -113,13 +113,23 @@
     for (const filter of filters.querySelectorAll("button")) {
       filter.setAttribute("aria-pressed", String(filter.dataset.workFilter === selected));
     }
+
+    const shownByCategory = new Map();
+    let count = 0;
     for (const entry of entries) {
-      entry.hidden = selected !== "all" && entry.dataset.workCategory !== selected;
+      const category = entry.dataset.workCategory;
+      const shown = shownByCategory.get(category) ?? 0;
+      const matches = selected === "featured" || selected === category;
+      const visible = selected === "all" || (matches && shown < 2);
+      entry.hidden = !visible;
+      if (visible) {
+        shownByCategory.set(category, shown + 1);
+        count += 1;
+      }
     }
 
-    const count = entries.filter((entry) => !entry.hidden).length;
     empty.hidden = count > 0;
-    empty.textContent = selected === "all"
+    empty.textContent = selected === "all" || selected === "featured"
       ? "Aún no hay trabajos publicados."
       : "Aún no hay trabajos de esta categoría.";
     if (announce) status.textContent = count === 1 ? "1 trabajo visible" : count + " trabajos visibles";
@@ -138,7 +148,7 @@
 
     grid.prepend(...newEntries);
     entries = [...newEntries, ...(showDemos ? demos : [])];
-    applyFilter("all", false);
+    applyFilter("featured", false);
     filters.hidden = entries.length === 0;
     section.classList.remove("work-pending");
   }

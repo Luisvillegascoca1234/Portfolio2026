@@ -37,7 +37,7 @@
     {
       "id": "foto-2026-penacho-en-el-desfile",
       "category": "foto",
-      "title": "Penacho en el desfile",
+      "title": "Morenada Central Oruro",
       "description": "",
       "imageAlt": "Participante de un desfile con sombrero de plumas amarillas y azules, camisa blanca y capa ocre.",
       "link": "",
@@ -46,24 +46,24 @@
       "visible": true
     },
     {
-      "id": "foto-2026-paso-de-desfile",
-      "category": "foto",
-      "title": "Paso de desfile",
-      "description": "",
-      "imageAlt": "Participante de cuerpo entero con capa ocre y penacho amarillo, en medio de la calle.",
-      "link": "",
-      "image": "assets/uploads/foto-2026-paso-de-desfile.webp",
-      "video": "",
-      "visible": true
-    },
-    {
       "id": "foto-2026-gorra-roja",
       "category": "foto",
-      "title": "Gorra roja",
+      "title": "Diablada Frater",
       "description": "",
       "imageAlt": "Participante con gorra roja, camisa blanca y corbata negra, de pie con las manos en la cintura.",
       "link": "",
       "image": "assets/uploads/foto-2026-gorra-roja.webp",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "foto-2026-paso-de-desfile",
+      "category": "foto",
+      "title": "Morenada Central Oruro",
+      "description": "",
+      "imageAlt": "Participante de cuerpo entero con capa ocre y penacho amarillo, en medio de la calle.",
+      "link": "",
+      "image": "assets/uploads/foto-2026-paso-de-desfile.webp",
       "video": "",
       "visible": true
     },
@@ -114,7 +114,7 @@
     {
       "id": "foto-2026-mono-rojo",
       "category": "foto",
-      "title": "Moño rojo",
+      "title": "Fotografía de mascotas",
       "description": "",
       "imageAlt": "Perro pequeño con camisa a cuadros azules y moño rojo que mira hacia arriba.",
       "link": "",
@@ -125,7 +125,7 @@
     {
       "id": "foto-2026-una-mirada-de-perfil",
       "category": "foto",
-      "title": "Una mirada de perfil",
+      "title": "Fotografía de mascotas",
       "description": "",
       "imageAlt": "Perro pequeño con moño rojo visto de perfil, sobre un asiento con respaldo de hierro blanco.",
       "link": "",

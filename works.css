@@ -395,6 +395,7 @@
 
 .work-grid[data-current-filter="foto"] .work-cover--upload {
   aspect-ratio: 4 / 5;
+  max-height: 34rem;
 }
 
 .work-grid[data-current-filter="foto"] .work-category {
@@ -711,10 +712,6 @@ html:has(.work-dialog[open]) {
 
 @media (min-width: 380px) {
   .work-grid[data-current-filter="foto"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 960px) {
-  .work-grid[data-current-filter="foto"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
