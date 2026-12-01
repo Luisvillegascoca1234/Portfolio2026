@@ -403,8 +403,13 @@
   transform: scale(1.065);
 }
 
-.work-cover--tiktok img {
+.work-cover--tiktok img,
+.work-entry[data-work-category="grafico"] .work-cover--upload img {
   object-fit: contain;
+}
+
+.work-entry[data-work-category="grafico"] .work-card:is(:hover,:focus-visible) .work-cover--upload img {
+  transform: none;
 }
 
 .work-entry[data-work-category="foto"] .work-cover--upload {
