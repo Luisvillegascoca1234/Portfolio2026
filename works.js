@@ -46,7 +46,7 @@
 
   function projectLink(work, className) {
     const demo = work.demo === true;
-    const link = element("a", className, demo ? "Abrir demo" : "Ver proyecto");
+    const link = element("a", className, demo ? "Abrir demo" : work.tiktokId ? "Ver en TikTok" : "Ver proyecto");
     const arrow = element("span", null, "↗");
     arrow.setAttribute("aria-hidden", "true");
     link.append(arrow);
@@ -54,6 +54,7 @@
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     if (demo) link.setAttribute("aria-label", `Abrir demo de ${work.title} en una pestaña nueva`);
+    if (work.tiktokId) link.setAttribute("aria-label", `Ver en TikTok el video ${work.title} (abre en una pestaña nueva)`);
     return link;
   }
 
@@ -62,11 +63,13 @@
     entry.dataset.workCategory = work.category;
     entry.dataset.workId = work.id;
     const linkedDemo = work.demo === true && Boolean(work.link);
+    const linkedTikTok = Boolean(work.tiktokId);
 
     const button = element("button", "work-card");
     button.type = "button";
     button.setAttribute("aria-haspopup", "dialog");
     if (linkedDemo) button.setAttribute("aria-label", `Ver detalles de ${work.title}`);
+    if (linkedTikTok) button.setAttribute("aria-label", `Ver video de ${work.title}`);
 
     const cover = element("span", "work-cover work-cover--upload");
     cover.setAttribute("aria-hidden", "true");
@@ -74,8 +77,10 @@
       const image = galleryImage(work.image, "");
       image.loading = "lazy";
       cover.append(image);
+    } else if (linkedTikTok) {
+      cover.classList.add("work-cover--tiktok");
     }
-    if (work.video) {
+    if (work.video || linkedTikTok) {
       const play = element("span", "work-motion-play");
       play.append(element("span"));
       cover.append(play);
@@ -95,6 +100,9 @@
     if (linkedDemo) {
       entry.classList.add("work-entry--demo");
       entry.append(projectLink(work, "work-demo-link"));
+    } else if (linkedTikTok) {
+      entry.classList.add("work-entry--tiktok");
+      entry.append(projectLink(work, "work-tiktok-link"));
     }
     published.set(entry, work);
     return entry;
@@ -148,7 +156,7 @@
     if (work.description) copy.append(element("p", "work-dialog-text", work.description));
     if (work.link) copy.append(projectLink(work, "work-dialog-link"));
 
-    media.hidden = !work.image && !work.video;
+    media.hidden = !work.image && !work.video && !work.tiktokId;
     if (work.video) {
       const video = element("video", "work-dialog-upload");
       video.controls = true;
@@ -160,6 +168,12 @@
       video.textContent = "El navegador no puede reproducir este video.";
       media.replaceChildren(video);
       stopPlayback = () => video.pause();
+    } else if (work.tiktokId) {
+      const player = element("iframe", "work-tiktok-player");
+      player.title = `TikTok de ${work.title}`;
+      player.allow = "fullscreen";
+      player.src = `https://www.tiktok.com/player/v1/${work.tiktokId}?rel=0`;
+      media.replaceChildren(player);
     } else if (work.image) {
       const image = galleryImage(work.image, work.imageAlt || work.title, "work-dialog-upload");
       media.replaceChildren(image);

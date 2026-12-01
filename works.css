@@ -123,18 +123,18 @@
   box-shadow: 0 12px 45px #09071272;
 }
 
-.work-entry--demo {
+:is(.work-entry--demo,.work-entry--tiktok) {
   display: flex;
   flex-direction: column;
 }
 
-.work-entry--demo > .work-card {
+:is(.work-entry--demo,.work-entry--tiktok) > .work-card {
   flex: 1;
   height: auto;
   border-radius: 1rem 1rem 0 0;
 }
 
-.work-demo-link {
+:is(.work-demo-link,.work-tiktok-link) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -152,7 +152,7 @@
   transition: background-color .22s, border-color .22s;
 }
 
-.work-demo-link:is(:hover,:focus-visible) {
+:is(.work-demo-link,.work-tiktok-link):is(:hover,:focus-visible) {
   border-color: var(--cyan, #5ae6f9);
   background: var(--surface, #15131c);
   text-decoration: underline;
@@ -351,6 +351,23 @@
   background:
     repeating-linear-gradient(125deg, #ffffff0b 0 1px, transparent 1px 14px),
     radial-gradient(ellipse at 67% 32%, color-mix(in srgb, var(--accent, #a47bff) 22%, var(--surface, #15131c)), var(--surface, #15131c) 75%);
+}
+
+.work-cover--tiktok {
+  background:
+    radial-gradient(ellipse at 28% 82%, #12a8a94d, transparent 66%),
+    radial-gradient(ellipse at 86% 20%, #b33c685c, transparent 67%),
+    repeating-linear-gradient(140deg, #ffffff09 0 1px, transparent 1px 15px),
+    #1a1727;
+}
+
+.work-cover--tiktok .work-motion-play {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+
+.work-card:is(:hover,:focus-visible) .work-cover--tiktok .work-motion-play {
+  border-color: var(--cyan, #5ae6f9);
 }
 
 .work-cover--photo img,
@@ -597,6 +614,18 @@ html:has(.work-dialog[open]) {
   background: var(--bg, #101017);
 }
 
+.work-dialog-media:has(.work-tiktok-player) {
+  background: var(--bg, #101017);
+}
+
+.work-tiktok-player {
+  display: block;
+  width: min(100%, 20rem, 35dvh);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+  border: 0;
+}
+
 .work-dialog-copy {
   margin-top: 1.1rem;
   color: var(--muted, #a7a3b2);
@@ -691,6 +720,7 @@ html:has(.work-dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   .work-section button,
   .work-demo-link,
+  .work-tiktok-link,
   .work-card .work-poster,
   .work-card .work-mockup,
   .work-card .work-motion-orbit,

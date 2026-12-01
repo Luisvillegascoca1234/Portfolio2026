@@ -47,6 +47,8 @@
     if (!id || !title) return null;
     const path = text(work.link);
     const demo = /^demos\/[a-z0-9]+(?:-[a-z0-9]+)*\/index\.html$/.test(path);
+    const link = demo ? new URL(path, scriptUrl).href : externalLink(path);
+    const tiktok = work.category === "video" && link.match(/^https:\/\/(?:www\.)?tiktok\.com\/@[\w.-]+\/video\/([0-9]{1,25})\/?(?:[?#]|$)/i);
 
     return {
       id,
@@ -56,8 +58,9 @@
       image: assetPath(work.image, workDirectories),
       imageAlt: text(work.imageAlt),
       video: assetPath(work.video, workDirectories),
-      link: demo ? new URL(path, scriptUrl).href : externalLink(path),
+      link,
       demo,
+      tiktokId: tiktok?.[1] ?? "",
       visible: work.visible === true,
     };
   }
