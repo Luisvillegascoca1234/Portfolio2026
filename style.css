@@ -231,7 +231,7 @@ h2 em { color: var(--accent); font-style: normal; }
 .tools-search-trigger { color: var(--text); cursor: pointer; }
 .tools-search-trigger[hidden] { display: none; }
 .tools-search-trigger kbd { color: var(--muted); font: .72rem var(--font-mono); white-space: nowrap; }
-.tools-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(.8rem, 2.5vw, 2rem); }
+.tools-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(.8rem, 2.5vw, 2rem); }
 .tool-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
 .tool-group, .tool-detail { border: 1px solid var(--line); border-radius: 1.05rem; background: var(--surface); }
 .tool-group { padding: clamp(.55rem, 1.6vw, 1.3rem); }
@@ -274,17 +274,18 @@ h2 em { color: var(--accent); font-style: normal; }
 .tool-detail {
   display: grid;
   justify-items: start;
-  align-content: space-between;
-  gap: clamp(1.25rem, 4vw, 3.3rem);
+  align-content: start;
+  gap: clamp(.85rem, 2vw, 1.5rem);
   padding: clamp(1.2rem, 3.4vw, 2.7rem);
   border-top-color: var(--cyan);
   background:
     radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--cyan) 14%, transparent), transparent 70%),
     var(--surface);
 }
+.tool-detail-heading { display: flex; align-items: center; gap: clamp(.8rem, 1.8vw, 1.35rem); min-width: 0; }
 .tool-detail-logo { width: clamp(3.45rem, 6.4vw, 4.9rem); padding: clamp(.6rem, 1.1vw, .85rem); border-radius: .8rem; }
 .tool-detail .tool-detail-category { color: var(--cyan); font: .75rem/1.4 var(--font-mono); }
-.tool-detail h3 { margin-block: .42rem .65rem; font-size: clamp(1.7rem, 3.25vw, 3.35rem); line-height: 1.04; letter-spacing: -.055em; }
+.tool-detail h3 { margin-top: .42rem; font-size: clamp(1.6rem, 3vw, 3rem); line-height: 1.04; letter-spacing: -.055em; }
 .tool-detail p { max-width: 44ch; color: var(--muted); }
 #tools-dialog {
   width: min(32rem, calc(100% - 1.8rem));
@@ -388,8 +389,11 @@ h2 em { color: var(--accent); font-style: normal; }
   .work-header { flex-wrap: wrap; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .tools-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
   .hero { grid-template-columns: minmax(0,1fr); gap: 2.4rem; padding-block: 2.8rem 3.4rem; }
   .hero h1 { font-size: clamp(2.85rem, 11.2vw, 4.35rem); margin-block: .8rem 1rem; }
   .hero-description { font-size: .98rem; }

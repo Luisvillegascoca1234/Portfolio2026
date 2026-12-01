@@ -27,10 +27,12 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="works.css">
   <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="tool-previews.css">
   <script src="portfolio-content.js" defer></script>
   <script src="profile.js" defer></script>
   <script src="app.js" defer></script>
   <script src="works.js" defer></script>
+  <script src="tool-previews.js" defer></script>
   <script src="portfolio-tools.js" defer></script>
 </head>
 <body>
@@ -300,16 +302,27 @@
                 <img class="tool-logo" src="assets/tool-logos/runway.svg" alt="" width="36" height="36">
                 <span data-tool-title>Runway ML</span>
               </button>
+              <button type="button" class="software-tool" data-tool="codex" data-detail="Asistencia para programar, probar y ajustar prototipos web." aria-pressed="false">
+                <img class="tool-logo" src="assets/tool-logos/codex.svg" alt="" width="36" height="36">
+                <span data-tool-title>Codex</span>
+              </button>
+              <button type="button" class="software-tool" data-tool="claude" data-detail="Organización de ideas, revisión de textos y exploración de conceptos creativos." aria-pressed="false">
+                <img class="tool-logo" src="assets/tool-logos/claude.svg" alt="" width="36" height="36">
+                <span data-tool-title>Claude</span>
+              </button>
             </div>
           </div>
         </div>
         <article class="tool-detail" aria-live="polite" aria-atomic="true">
-          <img class="tool-logo tool-detail-logo" src="assets/tool-logos/photoshop.svg" alt="" width="76" height="76" data-tool-logo>
-          <div>
-            <p class="tool-detail-category" data-tool-category>Diseño gráfico</p>
-            <h3 data-tool-current>Photoshop</h3>
-            <p data-tool-detail>Retoque fotográfico, fotomontajes y preparación de imágenes para piezas digitales.</p>
+          <div class="tool-detail-heading">
+            <img class="tool-logo tool-detail-logo" src="assets/tool-logos/photoshop.svg" alt="" width="76" height="76" data-tool-logo>
+            <div>
+              <p class="tool-detail-category" data-tool-category>Diseño gráfico</p>
+              <h3 data-tool-current>Photoshop</h3>
+            </div>
           </div>
+          <p data-tool-detail>Retoque fotográfico, fotomontajes y preparación de imágenes para piezas digitales.</p>
+          <div class="tool-preview" data-tool-preview aria-hidden="true"></div>
         </article>
       </div>
     </section>

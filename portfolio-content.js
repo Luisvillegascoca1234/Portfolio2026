@@ -61,6 +61,7 @@
       link,
       demo,
       tiktokId: tiktok?.[1] ?? "",
+      featured: work.featured === true,
       visible: work.visible === true,
     };
   }

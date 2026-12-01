@@ -32,7 +32,8 @@
       "link": "demos/cota-alta/index.html",
       "image": "assets/uploads/demo-cota-alta.webp",
       "video": "",
-      "visible": true
+      "visible": true,
+      "featured": true
     },
     {
       "id": "foto-2026-penacho-en-el-desfile",
@@ -43,7 +44,8 @@
       "link": "",
       "image": "assets/uploads/foto-2026-penacho-en-el-desfile.webp",
       "video": "",
-      "visible": true
+      "visible": true,
+      "featured": true
     },
     {
       "id": "foto-2026-gorra-roja",
@@ -142,7 +144,8 @@
       "link": "https://www.tiktok.com/@yango.rocket/video/7626119198007184648?lang=es",
       "image": "",
       "video": "",
-      "visible": true
+      "visible": true,
+      "featured": true
     },
     {
       "id": "tiktok-7429138415997783302",

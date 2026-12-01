@@ -7,6 +7,7 @@
   const currentCategory = section.querySelector('[data-tool-category]')
   const currentDetail = section.querySelector('[data-tool-detail]')
   const currentLogo = section.querySelector('[data-tool-logo]')
+  const preview = section.querySelector('[data-tool-preview]')
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   const dialog = document.querySelector('#tools-dialog')
   const search = dialog.querySelector('#tool-search')
@@ -42,6 +43,7 @@
       logoAnimation?.cancel()
       currentLogo.src = selected.logo
     }
+    if (preview) window.renderPortfolioToolPreview?.(preview, selected.button.dataset.tool)
   }
 
   function renderResults() {
@@ -82,6 +84,8 @@
 
   currentLogo.addEventListener('load', animateLogo)
   if (currentLogo.complete && currentLogo.naturalWidth) animateLogo()
+  const initialTool = tools.find((tool) => tool.button.getAttribute('aria-pressed') === 'true') ?? tools[0]
+  if (initialTool) selectTool(initialTool)
   for (const tool of tools) tool.button.addEventListener('click', () => selectTool(tool))
   trigger.addEventListener('click', openTools)
   search.addEventListener('input', renderResults)

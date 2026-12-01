@@ -21,6 +21,7 @@
     video: "Videos",
   };
   const published = new WeakMap();
+  const featuredByCategory = new Map();
   const empty = element("p", "work-empty");
   empty.hidden = true;
   grid.after(empty);
@@ -114,18 +115,19 @@
       filter.setAttribute("aria-pressed", String(filter.dataset.workFilter === selected));
     }
 
-    const shownByCategory = new Map();
+    const categoryFeature = featuredByCategory.get(selected);
+    const categorySecond = categoryFeature && entries.find((entry) => (
+      entry.dataset.workCategory === selected && entry !== categoryFeature
+    ));
     let count = 0;
     for (const entry of entries) {
       const category = entry.dataset.workCategory;
-      const shown = shownByCategory.get(category) ?? 0;
-      const matches = selected === "featured" || selected === category;
-      const visible = selected === "all" || (matches && shown < 2);
+      const visible = selected === "all"
+        || (selected === "featured" && featuredByCategory.get(category) === entry)
+        || entry === categoryFeature
+        || entry === categorySecond;
       entry.hidden = !visible;
-      if (visible) {
-        shownByCategory.set(category, shown + 1);
-        count += 1;
-      }
+      if (visible) count += 1;
     }
 
     empty.hidden = count > 0;
@@ -148,6 +150,13 @@
 
     grid.prepend(...newEntries);
     entries = [...newEntries, ...(showDemos ? demos : [])];
+    for (const entry of entries) {
+      const category = entry.dataset.workCategory;
+      const selected = featuredByCategory.get(category);
+      if (!selected || (!published.get(selected)?.featured && published.get(entry)?.featured)) {
+        featuredByCategory.set(category, entry);
+      }
+    }
     applyFilter("featured", false);
     filters.hidden = entries.length === 0;
     section.classList.remove("work-pending");

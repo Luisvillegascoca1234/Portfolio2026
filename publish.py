@@ -24,6 +24,8 @@ PUBLIC_FILES = (
     "app.js",
     "portfolio-content.js",
     "portfolio-tools.js",
+    "tool-previews.js",
+    "tool-previews.css",
     "profile.js",
     "works.css",
     "works.js",
@@ -37,6 +39,8 @@ PUBLIC_FILES = (
     "assets/tool-logos/adobe-xd.svg",
     "assets/tool-logos/canva.svg",
     "assets/tool-logos/capcut.svg",
+    "assets/tool-logos/claude.svg",
+    "assets/tool-logos/codex.svg",
     "assets/tool-logos/figma.svg",
     "assets/tool-logos/illustrator.svg",
     "assets/tool-logos/photoshop.svg",
@@ -133,6 +137,8 @@ def public_catalog(root, source, allow_local):
                 raise PublishError("Un trabajo visible contiene un enlace público inválido.")
         item["image"] = include_asset(entry.get("image"), "image")
         item["video"] = include_asset(entry.get("video"), "video")
+        if entry.get("featured") is True:
+            item["featured"] = True
         item["visible"] = True
         works.append(item)
 

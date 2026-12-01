@@ -714,6 +714,10 @@ html:has(.work-dialog[open]) {
   .work-grid[data-current-filter="foto"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (min-width: 960px) {
+  .work-grid[data-current-filter="featured"] { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .work-section button,
   .work-demo-link,
