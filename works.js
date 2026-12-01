@@ -101,6 +101,7 @@
   }
 
   function applyFilter(selected, announce) {
+    grid.dataset.currentFilter = selected;
     for (const filter of filters.querySelectorAll("button")) {
       filter.setAttribute("aria-pressed", String(filter.dataset.workFilter === selected));
     }

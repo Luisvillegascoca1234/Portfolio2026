@@ -33,6 +33,105 @@
       "image": "assets/uploads/demo-cota-alta.webp",
       "video": "",
       "visible": true
+    },
+    {
+      "id": "foto-2026-penacho-en-el-desfile",
+      "category": "foto",
+      "title": "Penacho en el desfile",
+      "description": "",
+      "imageAlt": "Participante de un desfile con sombrero de plumas amarillas y azules, camisa blanca y capa ocre.",
+      "link": "",
+      "image": "assets/uploads/foto-2026-penacho-en-el-desfile.webp",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "foto-2026-paso-de-desfile",
+      "category": "foto",
+      "title": "Paso de desfile",
+      "description": "",
+      "imageAlt": "Participante de cuerpo entero con capa ocre y penacho amarillo, en medio de la calle.",
+      "link": "",
+      "image": "assets/uploads/foto-2026-paso-de-desfile.webp",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "foto-2026-gorra-roja",
+      "category": "foto",
+      "title": "Gorra roja",
+      "description": "",
+      "imageAlt": "Participante con gorra roja, camisa blanca y corbata negra, de pie con las manos en la cintura.",
+      "link": "",
+      "image": "assets/uploads/foto-2026-gorra-roja.webp",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "foto-2026-junto-a-la-fuente",
+      "category": "foto",
+      "title": "Junto a la fuente",
+      "description": "",
+      "imageAlt": "Hombre con boina negra y abrigo oscuro que mira de lado junto a una fuente.",
+      "link": "",
+      "image": "assets/uploads/foto-2026-junto-a-la-fuente.webp",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "foto-2026-retrato-al-aire-libre",
+      "category": "foto",
+      "title": "Retrato al aire libre",
+      "description": "",
+      "imageAlt": "Hombre con boina y abrigo oscuros, con un banco curvo y árboles al fondo.",
+      "link": "",
+      "image": "assets/uploads/foto-2026-retrato-al-aire-libre.webp",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "foto-2026-paseo-en-pareja",
+      "category": "foto",
+      "title": "Paseo en pareja",
+      "description": "",
+      "imageAlt": "Pareja que camina de la mano por el césped de un parque.",
+      "link": "",
+      "image": "assets/uploads/foto-2026-paseo-en-pareja.webp",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "foto-2026-entre-jardines",
+      "category": "foto",
+      "title": "Entre jardines",
+      "description": "",
+      "imageAlt": "Pareja sentada en el césped, rodeada de flores y árboles bajo un cielo azul.",
+      "link": "",
+      "image": "assets/uploads/foto-2026-entre-jardines.webp",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "foto-2026-mono-rojo",
+      "category": "foto",
+      "title": "Moño rojo",
+      "description": "",
+      "imageAlt": "Perro pequeño con camisa a cuadros azules y moño rojo que mira hacia arriba.",
+      "link": "",
+      "image": "assets/uploads/foto-2026-mono-rojo.webp",
+      "video": "",
+      "visible": true
+    },
+    {
+      "id": "foto-2026-una-mirada-de-perfil",
+      "category": "foto",
+      "title": "Una mirada de perfil",
+      "description": "",
+      "imageAlt": "Perro pequeño con moño rojo visto de perfil, sobre un asiento con respaldo de hierro blanco.",
+      "link": "",
+      "image": "assets/uploads/foto-2026-una-mirada-de-perfil.webp",
+      "video": "",
+      "visible": true
     }
   ],
   "resumes": {
