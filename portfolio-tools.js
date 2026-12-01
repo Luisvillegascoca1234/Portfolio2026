@@ -7,6 +7,7 @@
   const currentCategory = section.querySelector('[data-tool-category]')
   const currentDetail = section.querySelector('[data-tool-detail]')
   const currentLogo = section.querySelector('[data-tool-logo]')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   const dialog = document.querySelector('#tools-dialog')
   const search = dialog.querySelector('#tool-search')
   const results = dialog.querySelector('#tool-results')
@@ -19,13 +20,28 @@
     const logo = button.querySelector('.tool-logo').getAttribute('src')
     return { button, name, category, detail, logo, keywords: normalize(`${name} ${category} ${detail}`) }
   })
+  let logoAnimation
+
+  function animateLogo() {
+    logoAnimation?.cancel()
+    if (reducedMotion.matches) return
+
+    logoAnimation = currentLogo.animate([
+      { opacity: 0, transform: 'translateY(8px) scale(.76) rotate(-7deg)', boxShadow: '0 0 0 transparent' },
+      { opacity: 1, transform: 'translateY(0) scale(1.07) rotate(2deg)', boxShadow: '0 0 22px var(--cyan)', offset: .62 },
+      { opacity: 1, transform: 'none', boxShadow: '0 0 0 transparent' }
+    ], { duration: 460, easing: 'cubic-bezier(.2,.7,.3,1)' })
+  }
 
   function selectTool(selected) {
     for (const tool of tools) tool.button.setAttribute('aria-pressed', String(tool === selected))
     currentName.textContent = selected.name
     currentCategory.textContent = selected.category
     currentDetail.textContent = selected.detail
-    currentLogo.src = selected.logo
+    if (currentLogo.getAttribute('src') !== selected.logo) {
+      logoAnimation?.cancel()
+      currentLogo.src = selected.logo
+    }
   }
 
   function renderResults() {
@@ -64,6 +80,8 @@
     search.focus()
   }
 
+  currentLogo.addEventListener('load', animateLogo)
+  if (currentLogo.complete && currentLogo.naturalWidth) animateLogo()
   for (const tool of tools) tool.button.addEventListener('click', () => selectTool(tool))
   trigger.addEventListener('click', openTools)
   search.addEventListener('input', renderResults)

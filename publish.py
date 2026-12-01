@@ -34,6 +34,7 @@ PUBLIC_FILES = (
     "assets/space-grotesk-OFL.txt",
     "assets/tool-logos/LICENSE-lobe-icons.txt",
     "assets/tool-logos/adobe-firefly.svg",
+    "assets/tool-logos/adobe-xd.svg",
     "assets/tool-logos/canva.svg",
     "assets/tool-logos/capcut.svg",
     "assets/tool-logos/figma.svg",
